@@ -142,7 +142,9 @@
     {
       "id": "wushibi-cape",
       "title_hint": "蘇澳烏石鼻",
-      "used_on": [],
+      "used_on": [
+        "2026-11-30"
+      ],
       "sources": [
         {
           "title": "宜蘭縣政府「宜蘭好山水／宜蘭大地」",
