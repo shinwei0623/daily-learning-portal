@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { dumpFrontmatter, assertMarkdownStringFields } from './yaml-frontmatter.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 loadDotEnv(path.join(root, '.env'));
@@ -127,10 +128,11 @@ function writeEnglish(level, slot, story, expected) {
     }
   }
   const words = story.words.map((item) => {
-    const audioRel = `audio/${item.word.toLowerCase()}.mp3`;
-    downloadAudio(item.word, path.join(root, 'public', audioRel));
+    const word = String(item.word ?? '');
+    const audioRel = `audio/${word.toLowerCase()}.mp3`;
+    downloadAudio(word, path.join(root, 'public', audioRel));
     return {
-      word: item.word,
+      word,
       pos: item.pos,
       def_zh: item.def_zh,
       def_en: item.def_en,
@@ -141,31 +143,16 @@ function writeEnglish(level, slot, story, expected) {
       audio: audioRel,
     };
   });
-  const fm = [
-    '---',
-    `date: "${date}"`,
-    `level: ${level}`,
-    `slot: ${slot}`,
-    `title: ${yamlQ(story.title)}`,
-    `title_zh: ${yamlQ(story.title_zh)}`,
-    `topic: ${yamlQ(story.topic || 'hobbies')}`,
-    'words:',
-    ...words.flatMap((w) => [
-      `  - word: ${yamlQ(w.word)}`,
-      `    pos: ${yamlQ(w.pos)}`,
-      `    def_zh: ${yamlQ(w.def_zh)}`,
-      `    def_en: ${yamlQ(w.def_en)}`,
-      `    kk: ${yamlQ(w.kk)}`,
-      `    ipa: ${yamlQ(w.ipa)}`,
-      `    example: ${yamlQ(w.example)}`,
-      `    example_zh: ${yamlQ(w.example_zh)}`,
-      `    audio: ${yamlQ(w.audio)}`,
-    ]),
-    '---',
-    '',
-    String(story.story).trim(),
-    '',
-  ].join('\n');
+  const fm = dumpFrontmatter({
+    date,
+    level,
+    slot,
+    title: story.title,
+    title_zh: story.title_zh,
+    topic: story.topic || 'hobbies',
+    words,
+  }) + String(story.story).trim() + '\n';
+  assertMarkdownStringFields(fm, { numericFields: ['slot'] });
   mkdirSync(englishDir, { recursive: true });
   writeFileSync(path.join(englishDir, `${date}-${level}-${slot}.md`), fm, 'utf8');
   console.log('wrote english', level, slot);
@@ -202,28 +189,23 @@ ${excerpts}`;
   const imgPath = path.join(root, 'public', imgRel);
   downloadAndResize(topic.image.download_url, imgPath);
 
-  const fm = [
-    '---',
-    `date: "${date}"`,
-    `title: ${yamlQ(article.title || topic.title_hint)}`,
-    `image: ${yamlQ(imgRel)}`,
-    `image_alt: ${yamlQ(topic.image.alt)}`,
-    `image_author: ${yamlQ(topic.image.author)}`,
-    `image_credit: ${yamlQ(topic.image.credit)}`,
-    `image_license: ${yamlQ(topic.image.license)}`,
-    `image_license_url: ${yamlQ(topic.image.license_url)}`,
-    `image_source_url: ${yamlQ(topic.image.file_page)}`,
-    'sources:',
-    ...topic.sources.flatMap((s) => [
-      `  - title: ${yamlQ(s.title)}`,
-      `    url: ${s.url}`,
-      `    note: ${yamlQ('本文僅改寫此頁公開說明，未另增史實。')}`,
-    ]),
-    '---',
-    '',
-    body,
-    '',
-  ].join('\n');
+  const fm = dumpFrontmatter({
+    date,
+    title: article.title || topic.title_hint,
+    image: imgRel,
+    image_alt: topic.image.alt,
+    image_author: topic.image.author,
+    image_credit: topic.image.credit,
+    image_license: topic.image.license,
+    image_license_url: topic.image.license_url,
+    image_source_url: topic.image.file_page,
+    sources: topic.sources.map((s) => ({
+      title: s.title,
+      url: s.url,
+      note: '本文僅改寫此頁公開說明，未另增史實。',
+    })),
+  }) + body + '\n';
+  assertMarkdownStringFields(fm);
   mkdirSync(yilanDir, { recursive: true });
   writeFileSync(path.join(yilanDir, `${date}.md`), fm, 'utf8');
   topic.used_on = [...new Set([...(topic.used_on || []), date])];
@@ -472,12 +454,6 @@ im.save(${JSON.stringify(dest)}, quality=86, optimize=True)
   const p = spawnSync('python3', ['-c', py], { encoding: 'utf8' });
   if (p.status !== 0) throw new Error(`縮圖失敗：${p.stderr || p.stdout}`);
   try { unlinkSync(tmp); } catch {}
-}
-
-function yamlQ(value) {
-  const s = String(value ?? '');
-  if (/[:#{}[\],&*?]|^\s|\s$|"|'/.test(s) || s === '') return JSON.stringify(s);
-  return s;
 }
 
 function taipeiDateISO(d = new Date()) {
