@@ -2,8 +2,8 @@ name: 每日產文與發布
 
 on:
   schedule:
-    # 台北時間 00:30 = 前一日 16:30 UTC
-    - cron: "30 16 * * *"
+    # 台北時間 06:00 = 前一日 22:00 UTC
+    - cron: "0 22 * * *"
   workflow_dispatch:
   push:
     branches: [main]

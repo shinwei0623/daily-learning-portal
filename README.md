@@ -24,7 +24,7 @@ npm run preview
 
 ## 每日自動產文
 
-GitHub Actions 於每天 **台北時間 00:30**（UTC 16:30）執行 `scripts/generate-daily.mjs`，寫入 Markdown 後建置並發布到 GitHub Pages。
+GitHub Actions 於每天 **台北時間 06:00**（UTC 22:00）執行 `scripts/generate-daily.mjs`，寫入 Markdown 後建置並發布到 GitHub Pages。
 
 若尚未設定 API 鑰匙，排程不會產新文，但仍會發布既有內容。需要在倉庫的 Secrets 設定**其中一個**：
 
