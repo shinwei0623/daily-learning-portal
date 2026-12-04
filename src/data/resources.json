@@ -30,6 +30,56 @@
       "url": "https://www.coolenglish.edu.tw/",
       "description": "完全免費，遊戲化闖關、發音評測、升學歷屆試題，適合國中小到高中職學生。",
       "login_note": "部分功能需免費註冊登入；申請帳號本身不必付費。"
+    },
+    {
+      "id": "kewen-online",
+      "name": "課文在線等",
+      "name_zh": "",
+      "category": "國文／文學閱讀",
+      "publisher": "香港文學館有限公司",
+      "url": "https://player.soundon.fm/p/48b4475a-b856-4233-878d-7d4d331d30eb",
+      "description": "香港文學館的粵語節目，重讀魯迅、蘇洵等課文，用輕鬆口吻帶你聽出新角度。",
+      "login_note": "以粵語講解，共 6 集限定系列。"
+    },
+    {
+      "id": "daily-poem",
+      "name": "每天為你讀一首詩",
+      "name_zh": "",
+      "category": "國文／文學閱讀",
+      "publisher": "《每天為你讀一首詩》志工團隊",
+      "url": "https://cendalirit.blogspot.com/",
+      "description": "台灣詩社志工每天選一首新詩寫賞析，免費閱讀，像一座可搜尋的新詩小圖書館。",
+      "login_note": null
+    },
+    {
+      "id": "global-vision",
+      "name": "轉角國際",
+      "name_zh": "udn Global",
+      "category": "國際時事",
+      "publisher": "聯合報系／聯合線上公司",
+      "url": "https://global.udn.com/global_vision/index",
+      "description": "聯合報系的國際深度新聞網，用專題與分析幫忙讀懂時事背後的脈絡。",
+      "login_note": null
+    },
+    {
+      "id": "youliao-history",
+      "name": "有聊者大會",
+      "name_zh": "",
+      "category": "臺灣文史",
+      "publisher": "臺北市立臺灣新文化運動紀念館",
+      "url": "https://player.soundon.fm/p/70385dcf-25c0-4ced-85bd-df839ecf20c8",
+      "description": "用聽的認識臺灣文史，邀請研究者開講，適合想把歷史聽得更有故事的人。",
+      "login_note": null
+    },
+    {
+      "id": "eqpf-envinews",
+      "name": "《環報》",
+      "name_zh": "環境品質文教基金會",
+      "category": "環境與永續",
+      "publisher": "財團法人環境品質文教基金會",
+      "url": "https://www.eqpf.org/envinews/index.aspx",
+      "description": "免費公益電子報，可以線上看環境與生物多樣性等專題。",
+      "login_note": null
     }
   ]
 }
