@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -163,7 +164,16 @@ def render_one(data: dict, dest: Path) -> None:
     draw.text(((W - cw) / 2, H - MARGIN - 18), credit, font=credit_f, fill=SOFT)
 
     dest.parent.mkdir(parents=True, exist_ok=True)
-    img.save(dest, "PDF", resolution=DPI, title=data["title"])
+    # 時間戳固定在該則日期，同一天重跑才不會因為 PDF 內建時間而多出提交。
+    stamp = time.strptime(f"{data['date']} 00:00:00", "%Y-%m-%d %H:%M:%S")
+    img.save(
+        dest,
+        "PDF",
+        resolution=DPI,
+        title=data["title"],
+        creationDate=stamp,
+        modDate=stamp,
+    )
     print(f"pdf {dest} ({dest.stat().st_size} bytes)")
 
 

@@ -2,8 +2,12 @@ name: 每日產文與發布
 
 on:
   schedule:
-    # 台北時間 06:00 = 前一日 22:00 UTC
-    - cron: "0 22 * * *"
+    # 台北 05:17 = 前一日 21:17 UTC（主跑，避開整點）
+    - cron: "17 21 * * *"
+    # 台北 06:47 = 前一日 22:47 UTC（備援）
+    - cron: "47 22 * * *"
+    # 台北 07:37 = 前一日 23:37 UTC（備援）
+    - cron: "37 23 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,6 +24,8 @@ concurrency:
 jobs:
   generate-and-build:
     runs-on: ubuntu-latest
+    outputs:
+      notify_charming: ${{ steps.commit.outputs.notify_charming }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +60,7 @@ jobs:
         continue-on-error: true
 
       - name: 若有新內容則提交
+        id: commit
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
@@ -61,9 +68,16 @@ jobs:
           git add -A src/content src/data public/audio public/images public/pdfs
           if git diff --staged --quiet; then
             echo "沒有新檔可提交"
+            echo "notify_charming=false" >> "$GITHUB_OUTPUT"
           else
+            # 只有學習內容有變才通知 Charming。單純重存 PDF（時間戳）不必再觸發一次。
+            notify=false
+            if git diff --staged --name-only | grep -qE '^(src/content|src/data|public/audio|public/images)/'; then
+              notify=true
+            fi
             git commit -m "chore: 每日學習內容 $(TZ=Asia/Taipei date +%F)"
             git push
+            echo "notify_charming=$notify" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 建置網站
@@ -85,3 +99,35 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-charming:
+    needs: generate-and-build
+    if: github.event_name != 'push' && needs.generate-and-build.result == 'success' && needs.generate-and-build.outputs.notify_charming == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 通知 Charming 站同步
+        env:
+          CHARMING_DISPATCH_TOKEN: ${{ secrets.CHARMING_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "${CHARMING_DISPATCH_TOKEN}" ]; then
+            echo "未設定 secret CHARMING_DISPATCH_TOKEN，略過 Charming 跨庫觸發。學校站這次發布不受影響。"
+            echo "擁有者請在本倉庫 Settings → Secrets and variables → Actions 新增 CHARMING_DISPATCH_TOKEN。"
+            echo "權杖只需要能對 Charming-share/Charming-share.github.io 送出 repository_dispatch（event_type: daily-learning-ready）。"
+            exit 0
+          fi
+          http_code=$(curl -sS --max-time 30 -o /tmp/charming-dispatch.txt -w "%{http_code}" \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${CHARMING_DISPATCH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/Charming-share/Charming-share.github.io/dispatches \
+            --data '{"event_type":"daily-learning-ready"}') || true
+          if [ "${http_code}" = "204" ]; then
+            echo "已通知 Charming 站開始同步"
+          else
+            echo "Charming 跨庫觸發未成功（HTTP ${http_code:-連線失敗}）。學校站這次發布不受影響。"
+            if [ -f /tmp/charming-dispatch.txt ]; then
+              cat /tmp/charming-dispatch.txt
+            fi
+          fi
+          exit 0
