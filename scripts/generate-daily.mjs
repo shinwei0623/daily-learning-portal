@@ -9,6 +9,15 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dumpFrontmatter, assertMarkdownStringFields } from './yaml-frontmatter.mjs';
+import { dailyContentReady, englishLevelReady, yilanReady } from './daily-ready.mjs';
+import {
+  CONTENT_ATTEMPTS,
+  SkipModelError,
+  describeError,
+  isRetryableRequestError,
+  retryContent,
+  retryTransient,
+} from './llm-retry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 loadDotEnv(path.join(root, '.env'));
@@ -31,7 +40,6 @@ const geminiFallbacks = [...new Set([
 let geminiModel = geminiFallbacks[0];
 const openaiModel = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 const REQUEST_TIMEOUT_MS = 75_000;
-const RETRYABLE_HTTP = new Set([429, 500, 502, 503, 504]);
 
 if (!geminiKey && !openaiKey) {
   console.log(`沒有可用的 LLM 鑰匙，略過 ${date} 的自動產文。
@@ -44,10 +52,8 @@ if (!geminiKey && !openaiKey) {
 
 const englishDir = path.join(root, 'src/content/english');
 const yilanDir = path.join(root, 'src/content/yilan');
-const englishExists = existsSync(path.join(englishDir, `${date}-junior-1.md`));
-const yilanExists = existsSync(path.join(yilanDir, `${date}.md`));
-if (englishExists && yilanExists && !force) {
-  console.log(`${date} 的內容已存在。若要重產，請加 --force。`);
+if (dailyContentReady(root, date) && !force) {
+  console.log(`${date} 的內容已存在（入門兩篇、普通兩篇、宜蘭見聞）。若要重產，請加 --force。`);
   process.exit(0);
 }
 
@@ -60,13 +66,17 @@ const wordUsage = collectWordUsage(englishDir);
 const banned = 'politics, political, election, religion, god, temple, church, war, kill, weapon, violence, drug, gambling, horror, terror, suicide, adult, dating app';
 
 try {
-  if (!englishExists || force) {
+  if (!englishLevelReady(root, date, 'junior') || force) {
     await generateEnglish('junior', juniorBank.words, 2);
+  } else {
+    console.log(`${date} 入門英語兩篇已存在，略過。`);
+  }
+  if (!englishLevelReady(root, date, 'senior') || force) {
     await generateEnglish('senior', seniorBank.words, 2);
   } else {
-    console.log(`${date} 英語短文已存在，略過。`);
+    console.log(`${date} 普通英語兩篇已存在，略過。`);
   }
-  if (!yilanExists || force) {
+  if (!yilanReady(root, date) || force) {
     await generateYilan();
   } else {
     console.log(`${date} 宜蘭見聞已存在，略過。`);
@@ -89,7 +99,7 @@ Each object:
   "title": English title,
   "title_zh": Traditional Chinese title,
   "topic": one of sports, music, food, nature, hobbies, school-life,
-  "story": 90-110 English words. Wrap each target word in **word** the first time it appears. Informal, friendly, everyday teen life. Do NOT mention politics, religion, violence, weapons, drugs, dating, or copyrighted character/brand names (no specific anime, game, or pop-star names).
+  "story": 90-110 English words. Count the words before answering. Fewer than 80 or more than 130 English words will be rejected and you must rewrite. Wrap each target word in **word** the first time it appears. Informal, friendly, everyday teen life. Do NOT mention politics, religion, violence, weapons, drugs, dating, or copyrighted character/brand names (no specific anime, game, or pop-star names).
   "words": array of 5 objects in the same order as given:
     { "word", "pos", "def_zh" (Traditional Chinese), "def_en" (short), "kk" (Taiwan KK phonetic, e.g. [ˋpræktɪs]), "ipa", "example" (one English sentence), "example_zh" }
 }
@@ -97,23 +107,14 @@ Story 1 must use exactly these words in the story: ${groups[0].map((w) => w.word
 Story 2 must use exactly these words in the story: ${groups[1].map((w) => w.word).join(', ')}
 Chinese must be Traditional Chinese (臺灣用字).`;
 
-  let lastErr;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      const raw = await callLLM(prompt);
-      const stories = extractJson(raw);
-      if (!Array.isArray(stories) || stories.length !== storyCount) {
-        throw new Error(`${level} 回傳不是 ${storyCount} 篇 JSON`);
-      }
-      stories.forEach((story, i) => writeEnglish(level, i + 1, story, groups[i]));
-      return;
-    } catch (err) {
-      lastErr = err;
-      console.log(`${level} 產文第 ${attempt} 次未通過檢查：${err.message}`);
-      if (attempt === 3) throw lastErr;
+  await retryContent(async () => {
+    const raw = await callLLM(prompt);
+    const stories = extractJson(raw);
+    if (!Array.isArray(stories) || stories.length !== storyCount) {
+      throw new Error(`${level} 回傳不是 ${storyCount} 篇 JSON`);
     }
-  }
-  throw lastErr;
+    stories.forEach((story, i) => writeEnglish(level, i + 1, story, groups[i]));
+  }, { attempts: CONTENT_ATTEMPTS, label: `${level} 英語` });
 }
 
 function writeEnglish(level, slot, story, expected) {
@@ -164,26 +165,30 @@ async function generateYilan() {
     .map((s, i) => `來源${i + 1}「${s.title}」 ${s.url}\n${s.excerpt}`)
     .join('\n\n');
   const prompt = `你是嚴謹的臺灣史地寫手。只能根據下列來源摘錄改寫一則宜蘭介紹，不得添加摘錄中沒有的事實、數字、人名、地名或年代。
-請用臺灣繁體中文，全文（含標點）不超過 300 字，語氣平實，適合張貼在校園公布欄。不要出現政治評價或宗教勸募。
+請用臺灣繁體中文，全文（含標點）不超過 300 字，語氣平實，適合張貼在校園公布欄。超過 300 字、空白、或出現摘錄裡沒有的數字都會被退回重寫。不要出現政治評價或宗教勸募。
 回傳純 JSON（不要用 markdown 圍欄）：
 { "title": "標題", "body": "正文" }
 
 來源摘錄：
 ${excerpts}`;
 
-  const raw = await callLLM(prompt);
-  const article = extractJson(raw);
-  const body = String(article.body || '').trim();
-  const compact = body.replace(/\s+/g, '');
-  if (!body) throw new Error('宜蘭正文是空的');
-  if (compact.length > 300) throw new Error(`宜蘭正文 ${compact.length} 字，超過 300`);
-  const sourceText = topic.sources.map((s) => s.excerpt).join('\n');
-  const extraNums = [...compact.matchAll(/\d+(?:\.\d+)?/g)]
-    .map((m) => m[0])
-    .filter((n) => !sourceText.includes(n));
-  if (extraNums.length) {
-    throw new Error(`宜蘭正文出現來源沒有的數字：${extraNums.join(', ')}`);
-  }
+  const article = await retryContent(async () => {
+    const raw = await callLLM(prompt);
+    const parsed = extractJson(raw);
+    const body = String(parsed?.body || '').trim();
+    const compact = body.replace(/\s+/g, '');
+    if (!body) throw new Error('宜蘭正文是空的');
+    if (compact.length > 300) throw new Error(`宜蘭正文 ${compact.length} 字，超過 300`);
+    const sourceText = topic.sources.map((s) => s.excerpt).join('\n');
+    const extraNums = [...compact.matchAll(/\d+(?:\.\d+)?/g)]
+      .map((m) => m[0])
+      .filter((n) => !sourceText.includes(n));
+    if (extraNums.length) {
+      throw new Error(`宜蘭正文出現來源沒有的數字：${extraNums.join(', ')}`);
+    }
+    return { title: parsed.title, body, compactLength: compact.length };
+  }, { attempts: CONTENT_ATTEMPTS, label: '宜蘭' });
+  const body = article.body;
 
   const imgRel = `images/yilan/${date}-${topic.id}.jpg`;
   const imgPath = path.join(root, 'public', imgRel);
@@ -210,7 +215,7 @@ ${excerpts}`;
   writeFileSync(path.join(yilanDir, `${date}.md`), fm, 'utf8');
   topic.used_on = [...new Set([...(topic.used_on || []), date])];
   writeFileSync(topicsFile, JSON.stringify(topicsDoc, null, 2) + '\n', 'utf8');
-  console.log('wrote yilan', topic.id, compact.length, 'chars');
+  console.log('wrote yilan', topic.id, article.compactLength, 'chars');
 }
 
 async function callLLM(prompt) {
@@ -223,12 +228,8 @@ async function callGemini(prompt) {
   let lastErr;
   for (const model of models) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    for (const delay of [0, 8000]) {
-      if (delay) {
-        console.log(`Gemini ${model} 暫時忙碌或連線失敗，${delay / 1000} 秒後重試…`);
-        await sleep(delay);
-      }
-      try {
+    try {
+      const text = await retryTransient(async () => {
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
@@ -238,115 +239,65 @@ async function callGemini(prompt) {
           }),
           signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         });
-        if (res.ok) {
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-          if (!text) throw new Error(`Gemini 沒有回傳文字（${model}）`);
-          if (geminiModel !== model) {
-            console.log(`改用 Gemini 模型 ${model}`);
-            geminiModel = model;
-          }
-          return text;
+        if (!res.ok) {
+          const body = await res.text();
+          const message = `Gemini ${res.status} (${model}): ${body.slice(0, 500)}`;
+          console.log(message);
+          const err = res.status === 404 ? new SkipModelError(message) : new Error(message);
+          const retryAfter = Number(res.headers.get('retry-after'));
+          if (Number.isFinite(retryAfter) && retryAfter > 0) err.retryAfterMs = Math.min(retryAfter * 1000, 120_000);
+          throw err;
         }
-        const body = await res.text();
-        lastErr = new Error(`Gemini ${res.status} (${model}): ${body}`);
-        console.log(lastErr.message);
-        if (res.status === 404) break;
-        if (!RETRYABLE_HTTP.has(res.status)) throw lastErr;
-      } catch (err) {
-        if (!isRetryableRequestError(err)) throw err;
-        lastErr = err;
-        console.log(`Gemini ${model} 連線失敗：${describeError(err)}`);
+        const data = await res.json();
+        const out = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+        if (!out) throw new Error(`Gemini 沒有回傳文字（${model}）`);
+        return out;
+      }, { label: `Gemini ${model}` });
+      if (geminiModel !== model) {
+        console.log(`改用 Gemini 模型 ${model}`);
+        geminiModel = model;
       }
+      return text;
+    } catch (err) {
+      lastErr = err;
+      if (err?.skipModel) continue;
+      if (!isRetryableRequestError(err)) throw err;
+      console.log(`Gemini ${model} 多次失敗，改試下一個模型：${describeError(err).slice(0, 300)}`);
     }
   }
   throw lastErr;
 }
 
 async function callOpenAI(prompt) {
-  let lastErr;
-  for (const [i, delay] of [0, 8000, 20000].entries()) {
-    if (delay) {
-      console.log(`OpenAI 暫時忙碌或連線失敗，${delay / 1000} 秒後重試（第 ${i} 次）…`);
-      await sleep(delay);
-    }
-    try {
-      const res = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${openaiKey}` },
-        body: JSON.stringify({
-          model: openaiModel,
-          temperature: 0.4,
-          response_format: { type: 'json_object' },
-          messages: [
-            { role: 'system', content: 'Reply with JSON only.' },
-            { role: 'user', content: prompt },
-          ],
-        }),
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        return data.choices?.[0]?.message?.content || '';
-      }
+  return retryTransient(async () => {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${openaiKey}` },
+      body: JSON.stringify({
+        model: openaiModel,
+        temperature: 0.4,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: 'Reply with JSON only.' },
+          { role: 'user', content: prompt },
+        ],
+      }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+    if (!res.ok) {
       const body = await res.text();
-      lastErr = new Error(`OpenAI ${res.status}: ${body}`);
-      console.log(lastErr.message);
-      if (!RETRYABLE_HTTP.has(res.status)) throw lastErr;
-    } catch (err) {
-      if (!isRetryableRequestError(err)) throw err;
-      lastErr = err;
-      console.log(`OpenAI 連線失敗：${describeError(err)}`);
+      const message = `OpenAI ${res.status}: ${body.slice(0, 500)}`;
+      console.log(message);
+      const err = new Error(message);
+      const retryAfter = Number(res.headers.get('retry-after'));
+      if (Number.isFinite(retryAfter) && retryAfter > 0) err.retryAfterMs = Math.min(retryAfter * 1000, 120_000);
+      throw err;
     }
-  }
-  throw lastErr;
-}
-
-function isRetryableRequestError(err) {
-  const msg0 = String(err?.message || '');
-  if (msg0.startsWith('Gemini ') || msg0.startsWith('OpenAI ')) {
-    const status = Number((msg0.match(/^(?:Gemini|OpenAI) (\d+)/) || [])[1]);
-    return RETRYABLE_HTTP.has(status);
-  }
-  let cur = err;
-  const seen = new Set();
-  while (cur && !seen.has(cur)) {
-    seen.add(cur);
-    const name = String(cur.name || '');
-    const code = String(cur.code || '');
-    const msg = String(cur.message || '');
-    if (name === 'ReferenceError' || name === 'SyntaxError' || name === 'RangeError') return false;
-    if (name === 'AbortError' || name === 'TimeoutError') return true;
-    if (name === 'TypeError' && /fetch failed/i.test(msg)) return true;
-    if (
-      code === 'UND_ERR_HEADERS_TIMEOUT' ||
-      code === 'UND_ERR_BODY_TIMEOUT' ||
-      code === 'UND_ERR_CONNECT_TIMEOUT' ||
-      code === 'UND_ERR_SOCKET' ||
-      code === 'ETIMEDOUT' ||
-      code === 'ECONNRESET' ||
-      code === 'ECONNREFUSED' ||
-      code === 'EPIPE' ||
-      code === 'EAI_AGAIN' ||
-      code === 'ENOTFOUND'
-    ) {
-      return true;
-    }
-    if (/headers timeout|body timeout|connect timeout|socket hang up|fetch failed|the operation was aborted/i.test(msg)) {
-      return true;
-    }
-    cur = cur.cause;
-  }
-  return false;
-}
-
-function describeError(err) {
-  const parts = [err?.name, err?.message, err?.code, err?.cause?.code, err?.cause?.message].filter(Boolean);
-  return [...new Set(parts)].join(' / ');
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+    const data = await res.json();
+    const out = data.choices?.[0]?.message?.content || '';
+    if (!out) throw new Error('OpenAI 沒有回傳文字');
+    return out;
+  }, { label: 'OpenAI' });
 }
 
 function extractJson(text) {
