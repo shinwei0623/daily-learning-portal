@@ -19,6 +19,11 @@ const base = import.meta.env.BASE_URL;
     {latest && (
       <p><a class="btn btn-primary btn-link" href={`${base}yilan/${latest}/`}>閱讀最新：{formatZhDate(latest)}</a></p>
     )}
+    <section class="card" style="margin-top: 1.5rem;" aria-label="互動小遊戲">
+      <h2>互動小遊戲</h2>
+      <p>跟著更夫巡清代宜蘭城四座城門，抓出偷走字牌的小賊，順便認識宜蘭的史地。</p>
+      <p><a class="btn btn-ghost btn-link" href={`${base}games/pingan-shunxing-cheng/`}>平安順興城｜清代宜蘭城小遊戲</a></p>
+    </section>
     <nav class="archive" aria-label="日期檔案">
       <h2>依日期瀏覽</h2>
       <ul>
