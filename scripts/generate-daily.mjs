@@ -18,6 +18,7 @@ import {
   retryContent,
   retryTransient,
 } from './llm-retry.mjs';
+import { produceYilanWithFallback } from './yilan-pick.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 loadDotEnv(path.join(root, '.env'));
@@ -160,7 +161,16 @@ function writeEnglish(level, slot, story, expected) {
 }
 
 async function generateYilan() {
-  const topic = pickYilanTopic(topicsDoc.topics, date);
+  const { topic, article } = await produceYilanWithFallback({
+    topics: topicsDoc.topics,
+    today: date,
+    produce: (topic) => writeOneYilan(topic),
+  });
+  writeFileSync(topicsFile, JSON.stringify(topicsDoc, null, 2) + '\n', 'utf8');
+  console.log('wrote yilan', topic.id, article.compactLength, 'chars');
+}
+
+async function writeOneYilan(topic) {
   const excerpts = topic.sources
     .map((s, i) => `來源${i + 1}「${s.title}」 ${s.url}\n${s.excerpt}`)
     .join('\n\n');
@@ -187,35 +197,39 @@ ${excerpts}`;
       throw new Error(`宜蘭正文出現來源沒有的數字：${extraNums.join(', ')}`);
     }
     return { title: parsed.title, body, compactLength: compact.length };
-  }, { attempts: CONTENT_ATTEMPTS, label: '宜蘭' });
-  const body = article.body;
+  }, { attempts: CONTENT_ATTEMPTS, label: `宜蘭 ${topic.id}` });
 
   const imgRel = `images/yilan/${date}-${topic.id}.jpg`;
   const imgPath = path.join(root, 'public', imgRel);
-  downloadAndResize(topic.image.download_url, imgPath);
-
-  const fm = dumpFrontmatter({
-    date,
-    title: article.title || topic.title_hint,
-    image: imgRel,
-    image_alt: topic.image.alt,
-    image_author: topic.image.author,
-    image_credit: topic.image.credit,
-    image_license: topic.image.license,
-    image_license_url: topic.image.license_url,
-    image_source_url: topic.image.file_page,
-    sources: topic.sources.map((s) => ({
-      title: s.title,
-      url: s.url,
-      note: '本文僅改寫此頁公開說明，未另增史實。',
-    })),
-  }) + body + '\n';
-  assertMarkdownStringFields(fm);
-  mkdirSync(yilanDir, { recursive: true });
-  writeFileSync(path.join(yilanDir, `${date}.md`), fm, 'utf8');
-  topic.used_on = [...new Set([...(topic.used_on || []), date])];
-  writeFileSync(topicsFile, JSON.stringify(topicsDoc, null, 2) + '\n', 'utf8');
-  console.log('wrote yilan', topic.id, article.compactLength, 'chars');
+  const mdPath = path.join(yilanDir, `${date}.md`);
+  try {
+    downloadAndResize(topic.image.download_url, imgPath);
+    const fm = dumpFrontmatter({
+      date,
+      title: article.title || topic.title_hint,
+      image: imgRel,
+      image_alt: topic.image.alt,
+      image_author: topic.image.author,
+      image_credit: topic.image.credit,
+      image_license: topic.image.license,
+      image_license_url: topic.image.license_url,
+      image_source_url: topic.image.file_page,
+      sources: topic.sources.map((s) => ({
+        title: s.title,
+        url: s.url,
+        note: '本文僅改寫此頁公開說明，未另增史實。',
+      })),
+    }) + article.body + '\n';
+    assertMarkdownStringFields(fm);
+    mkdirSync(yilanDir, { recursive: true });
+    writeFileSync(mdPath, fm, 'utf8');
+  } catch (err) {
+    for (const file of [imgPath, `${imgPath}.orig`, mdPath]) {
+      try { unlinkSync(file); } catch {}
+    }
+    throw err;
+  }
+  return article;
 }
 
 async function callLLM(prompt) {
@@ -347,25 +361,6 @@ function pickWords(bank, usage, n, today) {
   }
   picks.forEach((w) => usage.set(w.word.toLowerCase(), today));
   return picks;
-}
-
-function pickYilanTopic(topics, today) {
-  const withImage = topics.filter((t) => t.image?.download_url);
-  if (!withImage.length) {
-    throw new Error('沒有已備妥授權圖片的宜蘭題目。請先在 src/data/yilan-topics.json 補上 download_url 與授權資訊。');
-  }
-  const unused = withImage.filter((t) => !(t.used_on || []).length);
-  if (unused.length) return unused[0];
-  const notToday = withImage.filter((t) => !(t.used_on || []).includes(today));
-  if (!notToday.length) {
-    throw new Error('本日已用盡所有已備妥圖片的宜蘭題目。');
-  }
-  notToday.sort((a, b) => {
-    const lastA = [...(a.used_on || [])].sort().at(-1) || '';
-    const lastB = [...(b.used_on || [])].sort().at(-1) || '';
-    return lastA.localeCompare(lastB) || String(a.id).localeCompare(String(b.id));
-  });
-  return notToday[0];
 }
 
 function shuffleInPlace(list) {
