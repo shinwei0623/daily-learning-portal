@@ -152,7 +152,7 @@ var GATE = {
 var ORDER = ['E','W','S','N']; // 平安順興
 var ROUTE = ['temple','W','S','E','N','river'];
 
-function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&','<':'<','>':'>','"':'"'}[ch];});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
 function fic(who,text,kind){
   var label = kind==='narr' ? '虛構故事' : (kind==='notice' ? '虛構告示' : '虛構對白');
   return '<div class="blk '+(kind==='notice'?'notice':'fic')+'"><div class="who"><span class="badge b-fic">'+label+'</span>'+esc(who)+'</div><p>'+esc(text)+'</p></div>';
