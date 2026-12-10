@@ -13,7 +13,7 @@
     "generate": "node scripts/generate-daily.mjs",
     "pdf": "python3 scripts/make-pdf.py",
     "build:all": "npm run build && npm run pdf",
-    "test": "node --test scripts/yaml-frontmatter.test.mjs scripts/llm-retry.test.mjs scripts/daily-ready.test.mjs scripts/daily-workflow.test.mjs"
+    "test": "node --test scripts/yaml-frontmatter.test.mjs scripts/llm-retry.test.mjs scripts/daily-ready.test.mjs scripts/daily-workflow.test.mjs scripts/yilan-pick.test.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13",

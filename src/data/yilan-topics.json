@@ -1,5 +1,5 @@
 {
-  "note": "只准依據 excerpt 改寫，禁止增添 excerpt 未出現的史實、數字或人名。沒有可用授權圖片的題目，產文腳本應跳過。",
+  "note": "只准依據 excerpt 改寫，禁止增添 excerpt 未出現的史實、數字或人名。沒有可用授權圖片的題目，產文腳本應跳過。產文檢查失敗或圖片下不來的題目記入 failed_on，不再當成沒用過的題目優先選。",
   "topics": [
     {
       "id": "guishan-island",
@@ -211,6 +211,251 @@
         "license_url": "https://www.e-land.gov.tw/cp.aspx?n=4771",
         "alt": "宜蘭縣行政區",
         "credit": "產文前須補上可合法使用的圖像與出處。"
+      }
+    },
+    {
+      "id": "wusha",
+      "title_hint": "吳沙",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "蘭陽博物館電子報第125期「真成拓土無雙士，正是開蘭第一人」",
+          "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/4f759417-4fe6-11eb-b345-2760f1289ae7/",
+          "excerpt": "吳沙為第一個成功率領漳、泉、粵三籍漢人入墾宜蘭的領袖，在宜蘭的歷史發展上具有非常重要的角色，為了緬懷吳沙開蘭的拓墾精神，維護故居的樣貌，保存過去的歷史記憶，因此吳沙家族就以吳沙故居為核心，成立吳沙文化基金會，將吳沙故居打造成為紀念館，展示吳沙開蘭的歷史。"
+        },
+        {
+          "title": "蘭陽博物館電子報第125期，吳沙家族土地文書",
+          "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/4f759417-4fe6-11eb-b345-2760f1289ae7/",
+          "excerpt": "從文書當中可以看到的年代為1783(乾隆48)年，根據內容，吳沙是以吳春郁作為墾號，向北投社通事妙三承墾荒埔，而荒埔地界與吳家田相連，可以想見此時的吳家應已在三貂社開墾一段時間，並擁有資本成立墾號，拓墾荒埔。另一份1796（嘉慶元）年的土地文書中可以看到，，吳沙正積極進行噶瑪蘭的開墾工作，但仍在三貂一帶承買土地，可以看出吳家除了拓展噶瑪蘭的新事業外，也並未荒廢在三貂的基業。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/%E9%96%8B%E8%98%AD%E5%90%B3%E6%B2%99%E5%85%AC%E5%BB%B3_%281%29.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E9%96%8B%E8%98%AD%E5%90%B3%E6%B2%99%E5%85%AC%E5%BB%B3_(1).jpg",
+        "author": "大三可",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "礁溪吳沙村的開蘭吳沙公廳",
+        "credit": "照片：大三可（Wikimedia Commons），CC BY-SA 4.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "toucheng-touwei",
+      "title_hint": "頭城與頭圍",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」頭城鎮",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "1796(嘉慶元)年墾首吳沙入墾蘭陽平原，在烏石港南方築土為城，號稱「頭城」，後易名「頭圍」，日後仍復以「頭城」為名。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Toucheng_Old_Street_%E9%A0%AD%E5%9F%8E%E8%80%81%E8%A1%97_-_panoramio.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Toucheng_Old_Street_%E9%A0%AD%E5%9F%8E%E8%80%81%E8%A1%97_-_panoramio.jpg",
+        "author": "lienyuan lee",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "alt": "頭城老街的街屋",
+        "credit": "照片：lienyuan lee（Wikimedia Commons），CC BY 3.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "jiaoxi-tangwei",
+      "title_hint": "礁溪的湯圍與旱坑",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」礁溪鄉",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "舊稱「湯圍」，漢人到此開墾，在湯（溫）泉湧出地區，築圍成莊。又因附近溪床常呈乾涸狀態，故稱「礁溪」，「礁」的臺語發音做ta'就是「乾」的意思。在清代噶瑪蘭廳誌記載「二圍之地有山，名曰擴仔山。西南過白石圍、湯圍而至於三圍。其地有坑曰礁坑、曰旱坑。西南逾溪，達於四圍。又東南踰溪，達於五圍(今為廳治) 」。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/%E6%B9%AF%E5%9C%8D%E6%BA%9D%E6%BA%AB%E6%B3%89%E9%A0%AD%E4%BA%95_%2812.03.14%29_-_panoramio.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E6%B9%AF%E5%9C%8D%E6%BA%9D%E6%BA%AB%E6%B3%89%E9%A0%AD%E4%BA%95_(12.03.14)_-_panoramio.jpg",
+        "author": "張氏_桃園市觀旅局助理員",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "礁溪湯圍溝的溫泉頭井",
+        "credit": "照片：張氏_桃園市觀旅局助理員（Wikimedia Commons），CC BY-SA 3.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "zhuangwei-xiangyong",
+      "title_hint": "壯圍與鄉勇圍",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」壯圍鄉",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "本鄉早期為平埔族噶瑪蘭人在溪北的主要聚落區。壯圍，原名鄉勇圍，俗稱民壯圍。1796(嘉慶元)年吳沙率眾入墾宜蘭，為保護墾佃安全，翌年乃招募鄉勇江萬琴、陳奕、林明盞、李義純等入蘭護佃，並致贈壯一至壯七地域作為酬謝，其所建者即稱為鄉勇圍，或民壯圍。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/%E5%A3%AF%E5%9C%8D%E6%B2%99%E4%B8%98_%E9%9E%A6%E9%9F%86.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E5%A3%AF%E5%9C%8D%E6%B2%99%E4%B8%98_%E9%9E%A6%E9%9F%86.jpg",
+        "author": "Kenneth941103",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "alt": "壯圍海岸沙丘上的鞦韆",
+        "credit": "照片：Kenneth941103（Wikimedia Commons），CC0 1.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "yilan-city-wwei",
+      "title_hint": "宜蘭市的五圍與九芎城",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」宜蘭市",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "1796(嘉慶元)年漢人入墾蘭陽平原，1802（嘉慶7）年，漳、泉、粵三籍移民由九旗首率領進墾「五圍」，即約今宜蘭市及其周邊地區。後又因委任知府楊廷理於1810（嘉慶15）年開始植竹圍城，環以九芎樹木而別稱「九芎城」。1812(嘉慶17)年，通判翟淦於九芎樹間加栽莿竹，並搭四門吊橋各一座。"
+        },
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」宜蘭市城門",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "1819(嘉慶24)年，通判高大墉建四門城樓，分別名為震平門 (東門)、兌安門 (西門)、離順門 (南門)、坎興門 (北門)，以「平安順興」四字，以祈宜蘭城基石永固 。"
+        },
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」宜蘭市五圍堡",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "1823（道光3）年，清官員討論宜蘭地方組織區劃時，便將「五圍、本城」作為噶瑪蘭廳下七堡中的第三堡。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/%E5%99%B6%E7%91%AA%E8%98%AD%E5%BB%B3%E5%9F%8E%E9%96%80%E9%A1%8D.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E5%99%B6%E7%91%AA%E8%98%AD%E5%BB%B3%E5%9F%8E%E9%96%80%E9%A1%8D.jpg",
+        "author": "Mrmarkertw",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "alt": "陳列在宜蘭市的噶瑪蘭廳城門額",
+        "credit": "照片：Mrmarkertw（Wikimedia Commons），CC BY 4.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "luodong-laodong",
+      "title_hint": "羅東與老懂",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」羅東鎮",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "羅東地名，係19世紀初本鎮附近有一大石，狀似猴子，因噶瑪蘭語猴子之發音而得名。楊廷理於1810至1812（嘉慶15至17）年間，曾因委辦開蘭事宜而五度來到宜蘭。"
+        },
+        {
+          "title": "宜蘭縣政府「宜蘭縣行政區簡介」羅東鎮引《噶瑪蘭廳志》",
+          "url": "https://www.e-land.gov.tw/cp.aspx?n=14747",
+          "excerpt": "仰山書院山長、《噶瑪蘭廳志》總纂陳淑均將此詩收在《噶瑪蘭廳志》中，並於題註「生番呼猴曰老懂。是地有大石在道旁，狀類獮猴，生番呼老懂；傳者因訛為羅東。」據此可知羅東地名係由原住民形容路旁大石而來。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Luodong_Forestry_Culture_Park_%E7%BE%85%E6%9D%B1%E6%9E%97%E6%A5%AD%E6%96%87%E5%8C%96%E5%9C%92%E5%8D%80_-_panoramio.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Luodong_Forestry_Culture_Park_%E7%BE%85%E6%9D%B1%E6%9E%97%E6%A5%AD%E6%96%87%E5%8C%96%E5%9C%92%E5%8D%80_-_panoramio.jpg",
+        "author": "lienyuan lee",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "alt": "羅東林業文化園區",
+        "credit": "照片：lienyuan lee（Wikimedia Commons），CC BY 3.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "li-rongchun",
+      "title_hint": "李榮春",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "蘭陽博物館電子報第60期「李榮春生平與文學」",
+          "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/Page1760000779529/",
+          "excerpt": "李榮春，筆名覺黎、雨亭，世代卜居宜蘭縣頭城。生於民國3年(1914)，卒於民國83年(1994)，年80。日治時代畢業於頭城公學校，自修學習漢文、英文、日文。是第二次世界後，台灣第一代用白話文創作的本土文學家。早期加入鍾肇政主編《文友通訊》從事文學創作，曾短暫任職《公論報》，泰半歲月隱居頭城故鄉，致力文學寫作，後世譽為：「文學的隱士」、「台灣文學的殉道者，蘭陽文壇的獨孤俠」。作品風格，敦厚深情，寫實自然，著有《祖國與同胞》、《海角歸人》、《洋樓芳夢》、《鄉愁》、《和平街》、《懷母》、《八十大壽》等書。"
+        },
+        {
+          "title": "蘭陽博物館電子報第60期「李榮春生平與文學」時代樂章",
+          "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/Page1760000779529/",
+          "excerpt": "在時代交替的夾縫中，從日文到中文，艱辛跨越語言障礙與族群情結，於1953年以其在大陸流浪多年的經歷，寫成一部鉅作《祖國與同胞》。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%E6%9D%8E%E6%A6%AE%E6%98%A5%E6%96%87%E5%AD%B8%E9%A4%A8%28%E9%A0%AD%E5%9F%8E%E9%8E%AE%E9%A0%AD%E5%9F%8E%E5%9C%8B%E5%B0%8F%E6%A0%A1%E9%95%B7%E5%AE%BF%E8%88%8D%29.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E6%A6%AE%E6%98%A5%E6%96%87%E5%AD%B8%E9%A4%A8(%E9%A0%AD%E5%9F%8E%E9%8E%AE%E9%A0%AD%E5%9F%8E%E5%9C%8B%E5%B0%8F%E6%A0%A1%E9%95%B7%E5%AE%BF%E8%88%8D).jpg",
+        "author": "Outlookxp",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "頭城李榮春文學館",
+        "credit": "照片：Outlookxp（Wikimedia Commons），CC BY-SA 4.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "old-caoling-tunnel",
+      "title_hint": "舊草嶺隧道",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "國家文化記憶庫「草嶺隧道」（宜蘭縣政府文化局建檔）",
+          "url": "https://tcmb.culture.tw/zh-tw/detail?id=512779&indexCode=Culture_Place",
+          "excerpt": "全長2167公尺的「舊草嶺隧道」是宜蘭縣頭城鎮與新北市貢寮區的貫通線。這項須穿越草嶺山脈之艱險工程於1921年12月開始動工，由南北口隧道兩端同時動工，歷時三年於1924年10月9日竣工。通車的草嶺隧道是當時台灣最長的火車隧道，亦是當時東南亞最長的隧道，至此肩負了50餘年宜蘭臺北間的交通重任。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/%E8%88%8A%E8%8D%89%E5%B6%BA%E9%9A%A7%E9%81%93.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E8%88%8A%E8%8D%89%E5%B6%BA%E9%9A%A7%E9%81%93.jpg",
+        "author": "陳銘宏",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "舊草嶺隧道的紅磚洞口",
+        "credit": "照片：陳銘宏（Wikimedia Commons），CC BY-SA 4.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "taipingshan",
+      "title_hint": "太平山國家森林遊樂區",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "農業部林業及自然保育署宜蘭分署「太平山大事紀」1982年",
+          "url": "https://tps.forest.gov.tw/TPSWeb/wSite/ct?ctNode=235&mp=1&xItem=3015",
+          "excerpt": "1982年太平山生產全部結束，積極發展森林遊樂事業。"
+        },
+        {
+          "title": "農業部林業及自然保育署宜蘭分署「太平山大事紀」1983年",
+          "url": "https://tps.forest.gov.tw/TPSWeb/wSite/ct?ctNode=235&mp=1&xItem=3015",
+          "excerpt": "1983年奉准正式成立太平山國家森林遊樂區，正式對外營業"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80FUJI8469.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80FUJI8469.JPG",
+        "author": "Taiwankengo",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "太平山國家森林遊樂區入口",
+        "credit": "照片：Taiwankengo（Wikimedia Commons），CC BY-SA 3.0。已縮圖供網頁使用。"
+      }
+    },
+    {
+      "id": "xueshan-tunnel",
+      "title_hint": "雪山隧道",
+      "used_on": [],
+      "sources": [
+        {
+          "title": "交通部高速公路局《國道視窗》「雪隧文物館介紹」",
+          "url": "https://www.freeway.gov.tw/Upload/Html/2018613187/page01.html",
+          "excerpt": "雪山隧道，台灣第一、亞洲第六、世界第九長的公路隧道，位於國道5號也就是蔣渭水高速公路里程15.2公里至28.1公里處，在新北市坪林與宜蘭縣頭城之間，全長約12.9公里。於1991年7月動工興建，但惡劣的地質，帶給施工人員夢饜，靠著國人不怕苦、不怕難的信念，一一克服各種困難，終於在歷經15年艱辛的開鑿，於2006年6月16日完工啟用通車，將原本台北至宜蘭行車時間由2~3小時縮短不到1個小時，使往返台灣東西部的車輛川流不息，帶給宜蘭地區日愈繁榮，徹底解決兩地之間長期以來交通阻隔之狀態，進而活絡兩地之經濟活動、文化交流，也使宜蘭地區從過去為大台北地區的後山，一躍而成為大台北地區的後花園。"
+        },
+        {
+          "title": "交通部高速公路局「國道5號雪山隧道設施簡介」",
+          "url": "https://www.freeway.gov.tw/Publish.aspx?cnid=3814&p=120",
+          "excerpt": "國道5號北起南港系統交流道與國道三號相接，並設有石碇、坪林(坪林交控中心)、頭城、宜蘭、羅東、蘇澳等交流道，全長約54公里，雪山隧道則位於坪林頭城間長達12.9公里， 於95年6月16日通車(第一階段開放小型車通行，第二階段自96年11月15日起開放大客車通行)。"
+        }
+      ],
+      "image": {
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Hsuehshan-tunnel-east.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hsuehshan-tunnel-east.jpg",
+        "author": "Encino",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "雪山隧道南口往宜蘭方向的車道",
+        "credit": "照片：Encino（Wikimedia Commons），CC BY-SA 4.0。已縮圖供網頁使用。"
       }
     }
   ]
