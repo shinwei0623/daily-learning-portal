@@ -244,7 +244,9 @@
     {
       "id": "toucheng-touwei",
       "title_hint": "頭城與頭圍",
-      "used_on": [],
+      "used_on": [
+        "2026-12-11"
+      ],
       "sources": [
         {
           "title": "宜蘭縣政府「宜蘭縣行政區簡介」頭城鎮",
