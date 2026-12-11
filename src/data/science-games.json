@@ -1,0 +1,12 @@
+{
+  "intro": "這裡收集可以邊玩邊練的科學與數學網站，點下去會另開新分頁。",
+  "more": "之後會陸續收錄更多有趣的網站。",
+  "items": [
+    {
+      "id": "mathsprint",
+      "name": "數練速練 MathSprint",
+      "description": "108 課綱全 10 冊高中數學定義、定理、公式背誦、閃卡、小考卷與即時對戰速訓，支援離線刷題。",
+      "url": "https://mathiff.github.io/math-sprint/"
+    }
+  ]
+}

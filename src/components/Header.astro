@@ -2,6 +2,7 @@
 import { SITE_NAME, BRAND_LINK_LABEL, BRAND_LINK_URL } from '../lib/site';
 const path = Astro.url.pathname;
 const base = import.meta.env.BASE_URL;
+const sectionPrefixes = ['/english', '/yilan', '/resources', '/science-games', '/about'];
 function current(href: string) {
   const full = href === base ? base : href;
   if (href === base || href === `${base}`) {
@@ -9,6 +10,7 @@ function current(href: string) {
   }
   return path.startsWith(full);
 }
+const onHome = current(base) && !sectionPrefixes.some((prefix) => path.includes(prefix));
 ---
 <header class="site-header no-print">
   <div class="wrap header-inner">
@@ -17,10 +19,11 @@ function current(href: string) {
       <span class="brand-tag">英語短文 · 宜蘭見聞</span>
     </a>
     <nav class="nav" aria-label="主要選單">
-      <a href={base} aria-current={current(base) && !path.includes('/english') && !path.includes('/yilan') && !path.includes('/about') && !path.includes('/resources') ? 'page' : undefined}>今日</a>
+      <a href={base} aria-current={onHome ? 'page' : undefined}>今日</a>
       <a href={`${base}english/`} aria-current={path.includes('/english') ? 'page' : undefined}>英語單字</a>
       <a href={`${base}yilan/`} aria-current={path.includes('/yilan') ? 'page' : undefined}>宜蘭每日見聞</a>
       <a href={`${base}resources/`} aria-current={path.includes('/resources') ? 'page' : undefined}>教育資源分享</a>
+      <a href={`${base}science-games/`} aria-current={path.includes('/science-games') ? 'page' : undefined}>科學遊戲</a>
       <a href={`${base}about/`} aria-current={path.includes('/about') ? 'page' : undefined}>關於</a>
       <a class="nav-external" href={BRAND_LINK_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BRAND_LINK_LABEL}（另開新分頁）`}>{BRAND_LINK_LABEL}</a>
     </nav>
