@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE_NAME } from '../../lib/site';
+import { BRAND, SITE_NAME } from '../../lib/site';
+import { visibleGameCredit } from '../../lib/science-game-credit.mjs';
 import scienceGames from '../../data/science-games.json';
 
-const items = scienceGames.items;
+const items = scienceGames.items.map((item) => ({
+  ...item,
+  credit: visibleGameCredit(item.credit, BRAND),
+}));
 
 function gameHost(url: string) {
   try {
@@ -28,6 +32,7 @@ function gameHost(url: string) {
           <li class="card science-game-card">
             <h2>{item.name}</h2>
             <p class="science-game-desc">{item.description}</p>
+            {item.credit ? <p class="credit science-game-credit">{item.credit}</p> : null}
             <div class="science-game-foot">
               <p class="science-game-host" title={item.url}>{gameHost(item.url)}</p>
               <a class="btn btn-primary btn-link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`前往遊戲：${item.name}（另開新分頁）`}>

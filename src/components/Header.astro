@@ -22,8 +22,8 @@ const onHome = current(base) && !sectionPrefixes.some((prefix) => path.includes(
       <a href={base} aria-current={onHome ? 'page' : undefined}>今日</a>
       <a href={`${base}english/`} aria-current={path.includes('/english') ? 'page' : undefined}>英語單字</a>
       <a href={`${base}yilan/`} aria-current={path.includes('/yilan') ? 'page' : undefined}>宜蘭每日見聞</a>
-      <a href={`${base}resources/`} aria-current={path.includes('/resources') ? 'page' : undefined}>教育資源分享</a>
       <a href={`${base}science-games/`} aria-current={path.includes('/science-games') ? 'page' : undefined}>科學遊戲</a>
+      <a href={`${base}resources/`} aria-current={path.includes('/resources') ? 'page' : undefined}>教育資源分享</a>
       <a href={`${base}about/`} aria-current={path.includes('/about') ? 'page' : undefined}>關於</a>
       <a class="nav-external" href={BRAND_LINK_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BRAND_LINK_LABEL}（另開新分頁）`}>{BRAND_LINK_LABEL}</a>
     </nav>

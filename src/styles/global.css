@@ -552,6 +552,7 @@ body[data-print] .supporter-credit {
   margin: 0 0 0.55rem;
 }
 .science-game-desc { margin: 0; flex: 1 1 auto; }
+.science-game-credit { margin: 0.75rem 0 0; }
 .science-game-foot {
   display: flex;
   flex-wrap: wrap;
