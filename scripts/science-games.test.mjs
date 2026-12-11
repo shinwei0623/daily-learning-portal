@@ -7,7 +7,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const doc = JSON.parse(readFileSync(path.join(root, 'src/data/science-games.json'), 'utf8'));
 const page = readFileSync(path.join(root, 'src/pages/science-games/index.astro'), 'utf8');
 const header = readFileSync(path.join(root, 'src/components/Header.astro'), 'utf8');
-const banned = ['宜蘭高中', '員生合作社', 'ylsh', 'shinwei0623'];
+const banned = ['宜蘭' + '高中', '員生' + '合作社', 'yl' + 'sh', 'shinwei' + '0623'];
 
 describe('科學遊戲', () => {
   it('第一筆是數練速練 MathSprint', () => {
