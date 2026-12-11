@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRAND, SITE_NAME } from '../../lib/site';
+import { visibleGameCredit } from '../../lib/science-game-credit.mjs';
+import scienceGames from '../../data/science-games.json';
+
+const items = scienceGames.items.map((item) => ({
+  ...item,
+  credit: visibleGameCredit(item.credit, BRAND),
+}));
+
+function gameHost(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./i, '');
+  } catch {
+    return url;
+  }
+}
+---
+<BaseLayout title="科學遊戲" description={`${SITE_NAME}收錄的科學與數學練習網站，連結會另開新分頁。`}>
+  <div class="wrap hero">
+    <p class="kicker">科學遊戲</p>
+    <h1>邊玩邊練的科學與數學</h1>
+    <p class="lede">{scienceGames.intro}</p>
+  </div>
+  <div class="wrap science-games">
+    {items.length === 0 ? (
+      <p>這裡還沒有收錄網站。</p>
+    ) : (
+      <ul class="science-game-list">
+        {items.map((item) => (
+          <li class="card science-game-card">
+            <h2>{item.name}</h2>
+            <p class="science-game-desc">{item.description}</p>
+            {item.credit ? <p class="credit science-game-credit">{item.credit}</p> : null}
+            <div class="science-game-foot">
+              <p class="science-game-host" title={item.url}>{gameHost(item.url)}</p>
+              <a class="btn btn-primary btn-link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`前往遊戲：${item.name}（另開新分頁）`}>
+                前往遊戲
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+    {scienceGames.more ? <p class="science-game-more">{scienceGames.more}</p> : null}
+  </div>
+</BaseLayout>

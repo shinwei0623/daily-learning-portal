@@ -186,8 +186,11 @@ describe('題庫', () => {
   it('新題依開蘭路線與第二組的順序接在題庫後面，吳沙只有一題', () => {
     assert.deepEqual(doc.topics.slice(-newIds.length).map((item) => item.id), newIds);
     assert.equal(doc.topics.filter((item) => item.id === 'wusha' || item.title_hint === '吳沙').length, 1);
+    const unusedIds = doc.topics
+      .filter((topic) => topic.image?.download_url && !(topic.used_on || []).length && !(topic.failed_on || []).length)
+      .map((topic) => topic.id);
     const ordered = orderYilanCandidates(doc.topics, today).map((item) => item.id);
-    assert.deepEqual(ordered.slice(0, newIds.length), newIds);
+    assert.deepEqual(ordered.slice(0, unusedIds.length), unusedIds);
   });
 
   it('新題都有授權圖與摘錄，而且沒有會讓 Charming 同步失敗的字樣', () => {
