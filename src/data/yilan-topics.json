@@ -267,7 +267,9 @@
     {
       "id": "jiaoxi-tangwei",
       "title_hint": "礁溪的湯圍與旱坑",
-      "used_on": [],
+      "used_on": [
+        "2026-12-12"
+      ],
       "sources": [
         {
           "title": "宜蘭縣政府「宜蘭縣行政區簡介」礁溪鄉",
