@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
+import { charmingPinganFooter } from './src/lib/pingan-footer.mjs';
 import { speakableStrong } from './src/lib/speakable-strong.mjs';
 
 // 員工帳號若以專案頁（username.github.io/repo）發布，建置時請設 BASE_PATH=/repo-name/
@@ -29,6 +30,7 @@ const supporterText = process.env.SUPPORTER_TEXT || preset.supporterText;
 
 export default defineConfig({
   site: process.env.SITE_URL || undefined,
+  integrations: [charmingPinganFooter(brand)],
   base,
   trailingSlash: 'always',
   markdown: {
