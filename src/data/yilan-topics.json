@@ -313,7 +313,9 @@
     {
       "id": "yilan-city-wwei",
       "title_hint": "宜蘭市的五圍與九芎城",
-      "used_on": [],
+      "used_on": [
+        "2026-12-14"
+      ],
       "sources": [
         {
           "title": "宜蘭縣政府「宜蘭縣行政區簡介」宜蘭市",
