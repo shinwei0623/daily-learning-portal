@@ -374,7 +374,9 @@
     {
       "id": "li-rongchun",
       "title_hint": "李榮春",
-      "used_on": [],
+      "used_on": [
+        "2026-12-16"
+      ],
       "sources": [
         {
           "title": "蘭陽博物館電子報第60期「李榮春生平與文學」",
