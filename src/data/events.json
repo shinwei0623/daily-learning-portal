@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "id": "li-wangyang-wanminyi",
+      "title": "《知州大人李望洋與萬民衣》特展",
+      "location": "宜蘭縣史館（宜蘭市縣政北路 3 號）",
+      "schedule": "週二至週日 9:00–17:00，自行參觀不用預約。週一、月底清潔日、國定例假日休館。展期至 2027 年 12 月。",
+      "endDate": "2027-12-31",
+      "url": "https://yihistory.e-land.gov.tw/cp.aspx?n=15051",
+      "sourceLabel": "宜蘭縣史館特展介紹",
+      "relatedTopic": null,
+      "lines": [
+        {
+          "text": "萬民衣原件預計展出至 2027 年 1 月 17 日（日）。",
+          "endDate": "2027-01-17"
+        }
+      ]
+    }
+  ]
+}

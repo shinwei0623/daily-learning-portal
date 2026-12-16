@@ -343,6 +343,37 @@ a:hover { color: var(--coral); }
 .sources h2 { font-size: 1rem; margin-bottom: 0.3rem; }
 .sources ul { margin: 0; padding-left: 1.1rem; }
 
+.recent-events {
+  margin-top: 1.4rem;
+  padding: 1rem 1.15rem 1.05rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.recent-events h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.55rem;
+}
+.recent-event + .recent-event {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.recent-event h3 {
+  font-size: 1.08rem;
+  line-height: 1.45;
+  margin: 0 0 0.35rem;
+}
+.recent-event p { margin: 0.15rem 0; }
+.recent-event-label {
+  display: inline-block;
+  min-width: 2.6em;
+  margin-right: 0.45rem;
+  color: var(--sea-deep);
+  font-weight: 700;
+}
+
 .archive { margin-top: 2rem; }
 .archive ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .archive a {
@@ -409,7 +440,7 @@ body[data-print] .supporter-credit {
 
 @media print {
   @page { size: A4; margin: 12mm; }
-  .skip-link, .site-header, .print-bar, .archive, .level-toggle, .btn, .btn-link, .nav, .no-print {
+  .skip-link, .site-header, .print-bar, .archive, .level-toggle, .btn, .btn-link, .nav, .no-print, .recent-events {
     display: none !important;
   }
   .site-footer {

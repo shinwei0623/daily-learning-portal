@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PrintBar from '../../../components/PrintBar.astro';
+import RecentEvents from '../../../components/RecentEvents.astro';
 import { formatZhDate, countChineseChars } from '../../../lib/dates';
 
 export async function getStaticPaths() {
@@ -43,6 +44,7 @@ const data = entry.data;
         ))}
       </ul>
     </section>
+    <RecentEvents pageDate={data.date} />
     <p class="no-print" style="margin-top:1.4rem;"><a href={`${base}yilan/`}>回到見聞檔案</a></p>
   </article>
 </BaseLayout>
