@@ -1,0 +1,65 @@
+---
+import eventsDoc from '../data/events.json';
+import topicsDoc from '../data/yilan-topics.json';
+import { taipeiISODate, visibleEvents } from '../lib/recent-events.mjs';
+
+interface Props {
+  pageDate: string;
+}
+
+const { pageDate } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const events = visibleEvents({
+  events: eventsDoc.events,
+  topics: topicsDoc.topics,
+  pageDate,
+  today: taipeiISODate(),
+});
+---
+
+{events.length > 0 && (
+  <>
+  <section class="recent-events no-print" data-recent-events aria-labelledby="recent-events-title">
+    <h2 id="recent-events-title">近期活動</h2>
+    {events.map((event) => (
+      <article class="recent-event" data-event data-event-end={event.endDate}>
+        <h3>{event.title}</h3>
+        <p><span class="recent-event-label">日期</span>{event.schedule}</p>
+        <p><span class="recent-event-label">地點</span>{event.location}</p>
+        {event.lines.map((line) => (
+          <p data-event-end={line.endDate}>{line.text}</p>
+        ))}
+        <p>
+          <a href={event.url} rel="noopener noreferrer">{event.sourceLabel}</a>
+        </p>
+        {event.topicLink && (
+          <p>
+            {event.topicLink.date === pageDate ? (
+              <span>相關見聞：{event.topicLink.label}</span>
+            ) : (
+              <a href={`${base}yilan/${event.topicLink.date}/`}>相關見聞：{event.topicLink.label}</a>
+            )}
+          </p>
+        )}
+      </article>
+    ))}
+  </section>
+  <script is:inline>
+    (function () {
+      var today = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+      document.querySelectorAll('[data-event-end]').forEach(function (el) {
+        var end = el.getAttribute('data-event-end');
+        if (end && end < today) el.remove();
+      });
+      document.querySelectorAll('[data-recent-events]').forEach(function (section) {
+        if (!section.querySelector('[data-event]')) section.remove();
+      });
+    })();
+  </script>
+  </>
+)}
