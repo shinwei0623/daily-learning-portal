@@ -402,7 +402,9 @@
     {
       "id": "old-caoling-tunnel",
       "title_hint": "舊草嶺隧道",
-      "used_on": [],
+      "used_on": [
+        "2026-12-17"
+      ],
       "sources": [
         {
           "title": "國家文化記憶庫「草嶺隧道」（宜蘭縣政府文化局建檔）",
