@@ -453,7 +453,9 @@
     {
       "id": "xueshan-tunnel",
       "title_hint": "雪山隧道",
-      "used_on": [],
+      "used_on": [
+        "2026-12-19"
+      ],
       "sources": [
         {
           "title": "交通部高速公路局《國道視窗》「雪隧文物館介紹」",
