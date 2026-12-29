@@ -13,16 +13,25 @@ const word = z.object({
   audio: z.string().optional(),
 });
 
+const newsSource = z.object({
+  site: z.string(),
+  title: z.string(),
+  url: z.string().url(),
+  published: z.string(),
+});
+
 const english = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/english' }),
   schema: z.object({
     date: z.string(),
-    level: z.enum(['junior', 'senior']),
+    level: z.enum(['junior', 'senior', 'news']),
     slot: z.number().int().min(1).max(2),
     title: z.string(),
     title_zh: z.string(),
     topic: z.string(),
-    words: z.array(word).length(5),
+    intro_zh: z.string().optional(),
+    words: z.array(word).min(5).max(8),
+    sources: z.array(newsSource).min(1).optional(),
   }),
 });
 

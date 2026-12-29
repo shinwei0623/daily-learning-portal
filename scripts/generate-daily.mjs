@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 每日產文：英語兩程度各兩篇、宜蘭一則（必須依據已提供來源改寫）。
+ * 每日產文：英語兩程度各兩篇、英文時事一篇、宜蘭一則（必須依據已提供來源改寫）。
  * 需要環境變數 GEMINI_API_KEY（建議）或 OPENAI_API_KEY。
  * 用法：node scripts/generate-daily.mjs [--date YYYY-MM-DD] [--force]
  */
@@ -9,7 +9,15 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dumpFrontmatter, assertMarkdownStringFields } from './yaml-frontmatter.mjs';
-import { dailyContentReady, englishLevelReady, yilanReady } from './daily-ready.mjs';
+import { dailyContentReady, englishLevelReady, newsReady, yilanReady } from './daily-ready.mjs';
+import {
+  collectUsedNewsUrls,
+  loadSourceCandidates,
+  newsPrompt,
+  produceNewsWithFallback,
+  validateNewsArticle,
+  NEWS_VOCAB_COUNT,
+} from './news-english.mjs';
 import {
   CONTENT_ATTEMPTS,
   SkipModelError,
@@ -54,7 +62,7 @@ if (!geminiKey && !openaiKey) {
 const englishDir = path.join(root, 'src/content/english');
 const yilanDir = path.join(root, 'src/content/yilan');
 if (dailyContentReady(root, date) && !force) {
-  console.log(`${date} 的內容已存在（入門兩篇、普通兩篇、宜蘭見聞）。若要重產，請加 --force。`);
+  console.log(`${date} 的內容已存在（入門兩篇、普通兩篇、英文時事一篇、宜蘭見聞）。若要重產，請加 --force。`);
   process.exit(0);
 }
 
@@ -76,6 +84,11 @@ try {
     await generateEnglish('senior', seniorBank.words, 2);
   } else {
     console.log(`${date} 普通英語兩篇已存在，略過。`);
+  }
+  if (!newsReady(root, date) || force) {
+    await generateNewsEnglish();
+  } else {
+    console.log(`${date} 英文時事已存在，略過。`);
   }
   if (!yilanReady(root, date) || force) {
     await generateYilan();
@@ -158,6 +171,92 @@ function writeEnglish(level, slot, story, expected) {
   mkdirSync(englishDir, { recursive: true });
   writeFileSync(path.join(englishDir, `${date}-${level}-${slot}.md`), fm, 'utf8');
   console.log('wrote english', level, slot);
+}
+
+async function generateNewsEnglish() {
+  const sourcesDoc = JSON.parse(readFileSync(path.join(root, 'src/data/news-sources.json'), 'utf8'));
+  const usedUrls = collectUsedNewsUrls(englishDir);
+  const { candidates, errors } = await loadSourceCandidates({
+    sources: sourcesDoc.sources,
+    today: date,
+    usedUrls,
+  });
+  if (!candidates.length) {
+    throw new Error(`沒有可用的英文時事來源。${errors.join('；')}`);
+  }
+  const { candidate } = await produceNewsWithFallback({
+    candidates,
+    produce: (item) => writeOneNews(item),
+  });
+  console.log('wrote english news', candidate.link);
+}
+
+async function writeOneNews(candidate) {
+  const article = await retryContent(async () => {
+    const raw = await callLLM(newsPrompt(candidate));
+    const parsed = extractJson(raw);
+    const story = Array.isArray(parsed) ? parsed[0] : parsed;
+    if (!Array.isArray(story.sources) || story.sources.length === 0) {
+      story.sources = [{
+        site: candidate.site,
+        title: candidate.title.replace(/\s*[–-]\s*level\s*\d+\s*$/i, ''),
+        url: candidate.link,
+        published: candidate.published,
+      }];
+    }
+    validateNewsArticle(story, {
+      sourceText: candidate.body,
+      expectedSource: {
+        title: candidate.title.replace(/\s*[–-]\s*level\s*\d+\s*$/i, ''),
+        url: candidate.link,
+      },
+    });
+    return story;
+  }, { attempts: CONTENT_ATTEMPTS, label: `英文時事 ${candidate.title}` });
+
+  const words = article.words.map((item) => {
+    const word = String(item.word ?? '');
+    const audioRel = `audio/${word.toLowerCase()}.mp3`;
+    downloadAudio(word, path.join(root, 'public', audioRel));
+    return {
+      word,
+      pos: item.pos,
+      def_zh: item.def_zh,
+      def_en: item.def_en,
+      kk: item.kk,
+      ipa: item.ipa,
+      example: item.example,
+      example_zh: item.example_zh,
+      audio: audioRel,
+    };
+  });
+  if (words.length !== NEWS_VOCAB_COUNT) throw new Error(`英文時事單字不是 ${NEWS_VOCAB_COUNT} 個`);
+  const fm = dumpFrontmatter({
+    date,
+    level: 'news',
+    slot: 1,
+    title: article.title,
+    title_zh: article.title_zh,
+    topic: article.topic || 'society',
+    intro_zh: article.intro_zh,
+    words,
+    sources: article.sources.map((s) => ({
+      site: s.site,
+      title: s.title,
+      url: s.url,
+      published: s.published,
+    })),
+  }) + String(article.story).trim() + '\n';
+  assertMarkdownStringFields(fm, { numericFields: ['slot'] });
+  mkdirSync(englishDir, { recursive: true });
+  const dest = path.join(englishDir, `${date}-news-1.md`);
+  writeFileSync(dest, fm, 'utf8');
+  if (!newsReady(root, date)) {
+    try { unlinkSync(dest); } catch {}
+    throw new Error('英文時事寫入後仍缺少資料來源');
+  }
+  console.log('wrote english news', 1);
+  return article;
 }
 
 async function generateYilan() {

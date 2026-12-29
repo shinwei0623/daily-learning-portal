@@ -6,7 +6,7 @@ const env = import.meta.env as ImportMetaEnv & {
 };
 
 export const SITE_NAME = '日日學';
-export const SITE_TAGLINE = '每天兩篇英語短文，再看一則宜蘭見聞';
+export const SITE_TAGLINE = '每天英語短文與英文時事，再看一則宜蘭見聞';
 
 export const BRAND = env.BRAND === 'charming' ? 'charming' : 'ylsh';
 
@@ -24,12 +24,13 @@ export const COOP_SITE_URL = BRAND_LINK_URL;
 export const LEVELS = {
   junior: { id: 'junior' as const, label: '入門', short: '入門', words: '基礎約 2,000 字' },
   senior: { id: 'senior' as const, label: '普通', short: '普通', words: '進階約 6,005 字' },
+  news: { id: 'news' as const, label: '英文時事', short: '時事', words: '約 CEFR B2' },
 };
 
 export type LevelId = keyof typeof LEVELS;
 
 export function isLevelId(value: string): value is LevelId {
-  return value === 'junior' || value === 'senior';
+  return value === 'junior' || value === 'senior' || value === 'news';
 }
 
 export const CEEC_NOTICE =

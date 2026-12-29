@@ -1,4 +1,45 @@
 ---
-const dest = `${import.meta.env.BASE_URL}english/junior/`;
-return Astro.redirect(dest);
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LEVELS, type LevelId } from '../../lib/site';
+import { formatZhDate, taipeiDateISO } from '../../lib/dates';
+
+const englishAll = await getCollection('english');
+const today = taipeiDateISO();
+const base = import.meta.env.BASE_URL;
+const columns: LevelId[] = ['junior', 'senior', 'news'];
+
+function latestFor(level: LevelId) {
+  const dates = [...new Set(englishAll.filter((e) => e.data.level === level).map((e) => e.data.date))].sort().reverse();
+  return dates.includes(today) ? today : dates[0];
+}
 ---
+<BaseLayout title="英語短文" description="每天入門、普通兩程度英語短文，以及一篇英文時事。">
+  <div class="wrap hero">
+    <p class="kicker">英語單字</p>
+    <h1>入門、普通、英文時事</h1>
+    <p class="lede">入門與普通每天各兩篇約 100 字短文；英文時事每天一篇較長的改寫新聞，文末附資料來源。</p>
+  </div>
+  <div class="wrap grid-3" style="padding-bottom:2rem;">
+    {columns.map((level) => {
+      const latest = latestFor(level);
+      return (
+        <section class="card">
+          <h2>{LEVELS[level].label}</h2>
+          <p class="meta">{LEVELS[level].words}</p>
+          <p>
+            {level === 'news'
+              ? '每天一篇約 180–250 字的時事短文，附中文導讀、重點單字與資料來源。'
+              : '每天兩篇約 100 字的英文短文，各介紹五個單字。'}
+          </p>
+          <div class="btn-row">
+            {latest && (
+              <a class="btn btn-primary btn-link" href={`${base}english/${level}/${latest}/`}>閱讀最新：{formatZhDate(latest)}</a>
+            )}
+            <a class="btn btn-ghost btn-link" href={`${base}english/${level}/`}>依日期瀏覽</a>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

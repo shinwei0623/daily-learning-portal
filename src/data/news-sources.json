@@ -1,0 +1,38 @@
+{
+  "intro": "英文時事每日一篇，先從下列免費來源挑選適合高中生的真實新聞，再改寫成原創短文。缺來源或驗證失敗就換下一則或下一個來源，不會上線沒有出處的文章。",
+  "sources": [
+    {
+      "id": "news-in-levels",
+      "name": "News in Levels",
+      "feed": "https://www.newsinlevels.com/feed/",
+      "homepage": "https://www.newsinlevels.com/",
+      "prefer_level3": true,
+      "note": "教育資源分享中的英語學習網站。優先採用 Level 3。"
+    },
+    {
+      "id": "bbc-science",
+      "name": "BBC News",
+      "feed": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "homepage": "https://www.bbc.co.uk/news/science_and_environment",
+      "prefer_level3": false,
+      "note": "備援：科學與環境新聞，主題較適合高中生。"
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "feed": "https://www.nasa.gov/feed/",
+      "homepage": "https://www.nasa.gov/",
+      "prefer_level3": false,
+      "note": "備援：美國太空總署公開新聞稿。"
+    },
+    {
+      "id": "voa-learning-english",
+      "name": "VOA Learning English",
+      "feed": "https://learningenglish.voanews.com/api/zkm-ql-vomx-tpej-rqi",
+      "homepage": "https://learningenglish.voanews.com/",
+      "prefer_level3": false,
+      "max_age_days": 21,
+      "note": "備援：美國之音英語學習網。過舊的稿件會略過。"
+    }
+  ]
+}
