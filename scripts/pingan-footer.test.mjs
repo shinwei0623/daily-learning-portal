@@ -34,6 +34,6 @@ describe('平安順興城頁尾', () => {
 
   it('建置設定會在品牌為 charming 時套用頁尾處理', () => {
     assert.match(config, /charmingPinganFooter\(brand\)/);
-    assert.match(config, /integrations:\s*\[charmingPinganFooter\(brand\)\]/);
+    assert.match(config, /integrations:\s*\[charmingPinganFooter\(brand\), charmingDropScienceGames\(brand\)\]/);
   });
 });

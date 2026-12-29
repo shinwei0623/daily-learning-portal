@@ -95,8 +95,8 @@ on:
 - `/english/` 三欄入口；`/english/junior/`、`/english/senior/`、`/english/news/` 與依日期的檔案頁
 - `/english/news/YYYY-MM-DD/` 英文時事文章（文末資料來源；另有 `/print/` 列印版）
 - `/yilan/` 與 `/yilan/YYYY-MM-DD/` 見聞頁（含列印 A4 與 PDF）
-- `/science-games/` 科學遊戲列表（含遊戲研究室入口）
-- `/games/` 遊戲研究室：十一款小遊戲，另開原網站，頁面不印出遊戲網址
+- `/science-games/` 科學遊戲列表（含遊戲研究室入口；僅學校版產出）
+- `/games/` 遊戲研究室：十一款小遊戲，另開原網站，頁面不印出遊戲網址。Charming 版由主導覽進入，且不產出科學遊戲頁
 - `/resources/` 教育資源分享（只連官方免費網站）
 - `/about/` 出處與授權說明
 
