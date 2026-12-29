@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRAND, SITE_NAME } from '../../lib/site';
+import { creditForBrand } from '../../lib/science-game-credit.mjs';
+import games from '../../data/games.json';
+
+const credit = creditForBrand(games, BRAND);
+---
+<BaseLayout title={games.title} description={`${SITE_NAME}遊戲研究室：十一款小遊戲，連結會另開新分頁。`}>
+  <div class="wrap hero">
+    <p class="kicker">遊戲研究室</p>
+    <h1>選一款遊戲，立刻開始</h1>
+    <p class="lede">{games.intro}</p>
+    {credit ? <p class="credit game-lab-credit">{credit}</p> : null}
+  </div>
+  <div class="wrap game-lab">
+    <ul class="game-lab-list">
+      {games.items.map((item) => (
+        <li class="card game-lab-card">
+          <p class="game-lab-genre">{item.genre}</p>
+          <h2>{item.name}</h2>
+          <p class="game-lab-desc">{item.description}</p>
+          <div class="game-lab-foot">
+            <a
+              class="btn btn-primary btn-link"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`開始遊戲：${item.name}（另開新分頁）`}
+            >
+              開始遊戲
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,87 @@
+{
+  "title": "遊戲研究室",
+  "intro": "這裡收錄十一款可以立刻開始的小遊戲。點「開始遊戲」會另開新分頁。",
+  "creditByBrand": {
+    "ylsh": "BY YLSH T231衛生組",
+    "charming": "BY SUPER CHARMING"
+  },
+  "items": [
+    {
+      "id": "recycle-fair",
+      "name": "校園回收十關",
+      "genre": "益智策略",
+      "description": "把午餐後的回收角整理乾淨，再調度全校人力迎戰園遊會。",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/%E6%A0%A1%E5%9C%92%E5%9B%9E%E6%94%B6%E5%8D%81%E9%97%9C/fair.html"
+    },
+    {
+      "id": "ink-poetry",
+      "name": "墨彩對決",
+      "genre": "方塊競技",
+      "description": "讓詩人和畫家組隊。排滿一行，替你的隊伍攢下反擊的靈感。",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/%E5%A2%A8%E5%BD%A9%E5%B0%8D%E6%B1%BA/index.html?poetry=1"
+    },
+    {
+      "id": "note-guardian",
+      "name": "音符守護者",
+      "genre": "音樂冒險",
+      "description": "拾取碎片，裝備三首樂譜。用慢板拖住默靈，趁休止符看清下一個音。",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/%E9%9F%B3%E7%AC%A6%E5%AE%88%E8%AD%B7%E8%80%85/"
+    },
+    {
+      "id": "kavalan-nia",
+      "name": "噶瑪蘭尼亞",
+      "genre": "歷史桌遊",
+      "description": "四群人，共用一片蘭陽平原。下次在渡口相遇，你會伸手還是握拳？",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/%E5%99%B6%E7%91%AA%E8%98%AD%E5%B0%BC%E4%BA%9E/"
+    },
+    {
+      "id": "other-end",
+      "name": "線的另一端",
+      "genre": "互動故事",
+      "description": "房間裡的東西怎麼也搬不完。牆上的傳聲筒，剛才是不是動了？",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/%E7%B7%9A%E7%9A%84%E5%8F%A6%E4%B8%80%E7%AB%AF/"
+    },
+    {
+      "id": "jabbok-ford",
+      "name": "抓住-雅博渡口",
+      "genre": "聖經敘事",
+      "description": "河邊的夜還很長。直到破曉，你能抓住最後一絲力氣嗎？",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/%E6%8A%93%E4%BD%8F-%E9%9B%85%E5%8D%9A%E6%B8%A1%E5%8F%A3/"
+    },
+    {
+      "id": "sparkle-stylist",
+      "name": "閃閃造型師",
+      "genre": "創意換裝",
+      "description": "接下通告，挑布料、搭造型，拍一張屬於自己的雜誌封面。",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/%E9%96%83%E9%96%83%E9%80%A0%E5%9E%8B%E5%B8%AB/"
+    },
+    {
+      "id": "servant-defense",
+      "name": "服事大作戰",
+      "genre": "策略塔防",
+      "description": "主日快開始了，音控卻出包！調度九組同工，從迎賓一路守到百週年。",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/servant-defense/"
+    },
+    {
+      "id": "after-the-fall",
+      "name": "折翼之後",
+      "genre": "水墨武俠",
+      "description": "從雨巷走進命運的裂縫。配置行囊、閃避與做出抉擇，讓每場任務改變結局。",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/after-the-fall/play-426.html"
+    },
+    {
+      "id": "qianjun",
+      "name": "三國弈：千軍",
+      "genre": "戰術棋戰",
+      "description": "六座戰場，十二種陣法。前線增援、疊兵破營，或邀好友即時對弈。",
+      "url": "https://shinwei0623.github.io/ylsh-arcade/qianjun/?v=0.6.0"
+    },
+    {
+      "id": "sky-frontier",
+      "name": "飛行紀元 福爾摩沙",
+      "genre": "民航飛行模擬",
+      "description": "飛越臺灣，探索真實地景，練習飛行、導航與天氣判讀。需連線。",
+      "url": "https://sky-frontier-formosa.vercel.app/"
+    }
+  ]
+}

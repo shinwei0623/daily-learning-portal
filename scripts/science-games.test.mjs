@@ -46,9 +46,19 @@ describe('科學遊戲', () => {
     const science = labels.indexOf('科學遊戲');
     const resources = labels.indexOf('教育資源分享');
     assert.ok(science !== -1 && resources !== -1 && science < resources);
+    assert.equal(labels.includes('遊戲研究室'), false);
     assert.match(header, /\$\{base\}science-games\//);
     assert.match(page, /target="_blank"/);
     assert.match(page, /rel="noopener noreferrer"/);
     assert.match(page, /scienceGames\.items/);
+  });
+
+  it('另有遊戲研究室卡片，連到本站 /games/，且不改 MathSprint 卡片', () => {
+    assert.equal(doc.lab.name, '遊戲研究室');
+    assert.equal(doc.lab.page, 'games/');
+    assert.match(page, /scienceGames\.lab/);
+    assert.match(page, /進入研究室/);
+    assert.match(page, /\$\{base\}\$\{lab\.page\}/);
+    assert.match(header, /onGameLab/);
   });
 });
