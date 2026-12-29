@@ -8,6 +8,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const doc = JSON.parse(readFileSync(path.join(root, 'src/data/science-games.json'), 'utf8'));
 const page = readFileSync(path.join(root, 'src/pages/science-games/index.astro'), 'utf8');
 const header = readFileSync(path.join(root, 'src/components/Header.astro'), 'utf8');
+const config = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
 
 function navLabels(source) {
   const nav = source.slice(source.indexOf('<nav'), source.indexOf('</nav>'));
@@ -41,14 +42,27 @@ describe('科學遊戲', () => {
     assert.match(page, /visibleGameCredit\(item\.credit, BRAND\)/);
   });
 
-  it('主導覽科學遊戲在教育資源分享前面，卡片連結另開新分頁', () => {
+  it('學校版主導覽保留科學遊戲；Charming 版改在同一位置放遊戲研究室', () => {
     const labels = navLabels(header);
     const science = labels.indexOf('科學遊戲');
+    const lab = labels.indexOf('遊戲研究室');
     const resources = labels.indexOf('教育資源分享');
     assert.ok(science !== -1 && resources !== -1 && science < resources);
+    assert.ok(lab !== -1 && lab < resources);
+    assert.match(header, /BRAND === 'charming'/);
     assert.match(header, /\$\{base\}science-games\//);
+    assert.match(header, /\$\{base\}games\//);
     assert.match(page, /target="_blank"/);
     assert.match(page, /rel="noopener noreferrer"/);
     assert.match(page, /scienceGames\.items/);
+    assert.match(config, /charmingDropScienceGames\(brand\)/);
+  });
+
+  it('學校版科學遊戲頁另有遊戲研究室卡片，連到本站 /games/', () => {
+    assert.equal(doc.lab.name, '遊戲研究室');
+    assert.equal(doc.lab.page, 'games/');
+    assert.match(page, /scienceGames\.lab/);
+    assert.match(page, /進入研究室/);
+    assert.match(page, /\$\{base\}\$\{lab\.page\}/);
   });
 });

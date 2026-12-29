@@ -4,10 +4,12 @@ import { BRAND, SITE_NAME } from '../../lib/site';
 import { visibleGameCredit } from '../../lib/science-game-credit.mjs';
 import scienceGames from '../../data/science-games.json';
 
+const base = import.meta.env.BASE_URL;
 const items = scienceGames.items.map((item) => ({
   ...item,
   credit: visibleGameCredit(item.credit, BRAND),
 }));
+const lab = scienceGames.lab;
 
 function gameHost(url: string) {
   try {
@@ -24,7 +26,7 @@ function gameHost(url: string) {
     <p class="lede">{scienceGames.intro}</p>
   </div>
   <div class="wrap science-games">
-    {items.length === 0 ? (
+    {items.length === 0 && !lab ? (
       <p>這裡還沒有收錄網站。</p>
     ) : (
       <ul class="science-game-list">
@@ -41,6 +43,18 @@ function gameHost(url: string) {
             </div>
           </li>
         ))}
+        {lab ? (
+          <li class="card science-game-card">
+            <h2>{lab.name}</h2>
+            <p class="science-game-desc">{lab.description}</p>
+            <div class="science-game-foot">
+              <p class="science-game-host">本站遊戲列表</p>
+              <a class="btn btn-primary btn-link" href={`${base}${lab.page}`} aria-label={`進入${lab.name}`}>
+                進入研究室
+              </a>
+            </div>
+          </li>
+        ) : null}
       </ul>
     )}
     {scienceGames.more ? <p class="science-game-more">{scienceGames.more}</p> : null}

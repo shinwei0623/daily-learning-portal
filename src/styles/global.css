@@ -629,6 +629,51 @@ body[data-print] .supporter-credit {
   color: var(--ink-soft);
 }
 
+.game-lab-credit {
+  margin: 0.85rem 0 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.game-lab { padding-bottom: 2.5rem; }
+.game-lab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .game-lab-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .game-lab-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.game-lab-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-top: 4px solid var(--sea);
+}
+.game-lab-genre {
+  margin: 0 0 0.35rem;
+  color: var(--sea-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.game-lab-card h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+}
+.game-lab-desc { margin: 0; flex: 1 1 auto; }
+.game-lab-foot {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
 .home-stories { display: grid; gap: 1.15rem; }
 .home-story { margin: 0; }
 @media (min-width: 800px) {
