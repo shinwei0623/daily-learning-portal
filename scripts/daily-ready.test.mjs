@@ -5,12 +5,12 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, statSync } from 'node:fs
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dailyContentReady, englishLevelReady, yilanReady } from './daily-ready.mjs';
+import { dailyContentReady, englishLevelReady, newsReady, yilanReady } from './daily-ready.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('當日內容是否已齊', () => {
-  it('四篇英語加宜蘭都在才算完成；缺一篇就不跳過', () => {
+  it('四篇英語、英文時事加宜蘭都在才算完成；缺一篇就不跳過', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'daily-ready-'));
     const english = path.join(dir, 'src/content/english');
     const yilan = path.join(dir, 'src/content/yilan');
@@ -22,10 +22,21 @@ describe('當日內容是否已齊', () => {
     }
     assert.equal(englishLevelReady(dir, date, 'junior'), true);
     assert.equal(englishLevelReady(dir, date, 'senior'), true);
+    assert.equal(newsReady(dir, date), false);
     assert.equal(yilanReady(dir, date), false);
     assert.equal(dailyContentReady(dir, date), false);
 
+    writeFileSync(path.join(english, `${date}-news-1.md`), `---
+sources:
+  - site: "News in Levels"
+    title: "Sample"
+    url: "https://www.newsinlevels.com/products/sample-level-3/"
+    published: "2026-12-09"
+---
+Story
+`);
     writeFileSync(path.join(yilan, `${date}.md`), 'x\n');
+    assert.equal(newsReady(dir, date), true);
     assert.equal(dailyContentReady(dir, date), true);
 
     rmSync(path.join(english, `${date}-senior-2.md`));
@@ -36,7 +47,7 @@ describe('當日內容是否已齊', () => {
   });
 
   it('倉庫裡已有的日期，即使給了 API 鑰匙也立刻結束且不改檔', () => {
-    const date = '2026-12-09';
+    const date = '2026-12-29';
     assert.equal(dailyContentReady(root, date), true);
     const sample = path.join(root, 'src/content/english', `${date}-senior-1.md`);
     const before = statSync(sample).mtimeMs;

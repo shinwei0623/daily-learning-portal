@@ -1,19 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CEEC_NOTICE, SITE_NAME } from '../lib/site';
+import newsSources from '../data/news-sources.json';
 ---
-<BaseLayout title="關於本站" description={`${SITE_NAME}的定位、字表出處、宜蘭資料來源與列印說明。`}>
+<BaseLayout title="關於本站" description={`${SITE_NAME}的定位、字表出處、英文時事、宜蘭資料來源與列印說明。`}>
   <div class="wrap hero">
     <p class="kicker">關於</p>
     <h1>{SITE_NAME}是什麼？</h1>
-    <p class="lede">這是一個非營利公益學習網站：每天為學習者準備兩篇興趣短文（可切換入門或普通程度），並介紹一則宜蘭的歷史或地理見聞。</p>
+    <p class="lede">這是一個非營利公益學習網站：每天為學習者準備入門與普通英語短文、一篇英文時事，並介紹一則宜蘭的歷史或地理見聞。</p>
   </div>
   <div class="wrap" style="max-width:46rem;padding-bottom:2rem;">
     <section class="card" style="margin-bottom:1rem;">
       <h2>英語單字</h2>
       <p>每天兩個程度、各兩篇約 100 字的英文短文，主題圍繞運動、音樂、食物、自然等青少年休閒興趣，避開政治、宗教與暴力。每篇介紹五個單字，含中英釋義、KK 與 IPA、例句與發音。</p>
-      <p>可在網站上切換「入門」與「普通」。入門對應十二年國教課綱英語文領域附錄五（約 2,000 字）；普通對應大學入學考試中心《高中英文參考詞彙表》（111 學年度起適用，共 6,005 字），不是舊的「7000 單」。</p>
+      <p>可在網站上切換「入門」、「普通」與「英文時事」。入門對應十二年國教課綱英語文領域附錄五（約 2,000 字）；普通對應大學入學考試中心《高中英文參考詞彙表》（111 學年度起適用，共 6,005 字），不是舊的「7000 單」。</p>
       <p>{CEEC_NOTICE} 官方說明見：<a href="https://www.ceec.edu.tw/SourceUse/ce37/ce37.htm">https://www.ceec.edu.tw/SourceUse/ce37/ce37.htm</a></p>
+    </section>
+    <section class="card" style="margin-bottom:1rem;">
+      <h2>英文時事</h2>
+      <p>每天一篇約 180–250 字、程度約 CEFR B2 的英文短文，比普通程度更難。題材取自真實新聞，改寫成適合高中生閱讀的原創短文，並附中文導讀與重點單字。文章最下方列出資料來源：來源網站名稱、原文標題、原文連結與原文發布日期。</p>
+      <p>挑選時避開血腥、政治爭議過激與廣告。沒有可用來源或驗證失敗時，會改試下一則或備援來源，不會發布缺少出處的文章。</p>
+      <p>主要來源：</p>
+      <ul>
+        {newsSources.sources.map((s) => (
+          <li><a href={s.homepage} rel="noopener noreferrer">{s.name}</a> — {s.note}</li>
+        ))}
+      </ul>
     </section>
     <section class="card" style="margin-bottom:1rem;">
       <h2>宜蘭每日見聞</h2>
@@ -23,7 +35,7 @@ import { CEEC_NOTICE, SITE_NAME } from '../lib/site';
     </section>
     <section class="card">
       <h2>維護方式</h2>
-      <p>網站為靜態網頁，預定每天台北時間 00:30 自動產文並發布。若當日產文尚未完成，會顯示最近一則已發布內容。</p>
+      <p>網站為靜態網頁，預定每天台北時間自動產文並發布。若當日產文尚未完成，會顯示最近一則已發布內容。</p>
     </section>
   </div>
 </BaseLayout>

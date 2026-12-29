@@ -159,8 +159,9 @@ describe('宜蘭產文失敗改挑下一題', () => {
     const source = readFileSync(path.join(root, 'scripts/generate-daily.mjs'), 'utf8');
     const junior = source.indexOf("await generateEnglish('junior'");
     const senior = source.indexOf("await generateEnglish('senior'");
+    const news = source.indexOf('await generateNewsEnglish()');
     const yilan = source.indexOf('await generateYilan()');
-    assert.ok(junior > -1 && junior < senior && senior < yilan);
+    assert.ok(junior > -1 && junior < senior && senior < news && news < yilan);
     assert.match(source, /produceYilanWithFallback/);
     assert.match(source, /process\.exit\(1\)/);
     const pages = readFileSync(path.join(root, 'src/pages/yilan/[date]/index.astro'), 'utf8');

@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import VocabCard from '../../../../components/VocabCard.astro';
+import { formatZhDate } from '../../../../lib/dates';
+
+export async function getStaticPaths() {
+  const all = await getCollection('english');
+  const dates = [...new Set(all.filter((e) => e.data.level === 'news').map((e) => e.data.date))];
+  return dates.map((date) => ({ params: { date } }));
+}
+
+const { date } = Astro.params;
+if (!date) throw new Error('Invalid route');
+const stories = (await getCollection('english'))
+  .filter((e) => e.data.level === 'news' && e.data.date === date)
+  .sort((a, b) => a.data.slot - b.data.slot);
+if (!stories.length) throw new Error('找不到英文時事');
+const rendered = [];
+for (const entry of stories) {
+  const { Content } = await render(entry);
+  rendered.push({ entry, Content });
+}
+const sources = rendered[0]?.entry.data.sources ?? [];
+if (!sources.length) throw new Error(`${date} 英文時事缺少資料來源，不能建置上線`);
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={`${formatZhDate(date)} 英文時事（A4 列印版）`} description={`${formatZhDate(date)} 英文時事 列印版`} printFriendly>
+  <article class="wrap" style="padding:0;max-width:100%;">
+    <p class="no-print print-bar">
+      <button class="btn btn-primary" type="button" onclick="window.print()">列印 A4</button>
+      <a class="btn btn-ghost btn-link" href={`${base}english/news/${date}/`}>返回網頁版</a>
+    </p>
+    <p style="margin:0;color:var(--sea-deep);font-weight:700;letter-spacing:0.08em;">日日學 · 英文時事</p>
+    <h1 style="font-family:var(--font-display);font-size:1.9rem;margin:0.35rem 0 0.2rem;">{rendered[0].entry.data.title_zh}</h1>
+    <p class="meta" style="margin-top:0;">{formatZhDate(date)} · {rendered[0].entry.data.title} · 公益學習、可供張貼</p>
+    {rendered.map(({ entry, Content }) => (
+      <>
+        {entry.data.intro_zh && <p class="news-intro">{entry.data.intro_zh}</p>}
+        <div class="story" style="max-width:none;"><Content /></div>
+        <div class="vocab-grid">
+          {entry.data.words.map((w) => <VocabCard item={w} />)}
+        </div>
+      </>
+    ))}
+    <section class="sources">
+      <h2>資料來源</h2>
+      <ul>
+        {sources.map((s) => (
+          <li>{s.site}：{s.title}（{s.url}）發布日期：{s.published}</li>
+        ))}
+      </ul>
+      <p class="credit">本文依上述公開新聞改寫，並非原文轉載。</p>
+    </section>
+    <p class="credit" style="margin-top:1.2rem;">本頁為非營利公益學習用途。請以 A4 直式列印，建議邊距 12 mm。</p>
+  </article>
+</BaseLayout>

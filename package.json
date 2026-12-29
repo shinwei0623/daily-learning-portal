@@ -13,11 +13,11 @@
     "generate": "node scripts/generate-daily.mjs",
     "pdf": "python3 scripts/make-pdf.py",
     "build:all": "npm run build && npm run pdf",
-    "test": "node --test scripts/yaml-frontmatter.test.mjs scripts/llm-retry.test.mjs scripts/daily-ready.test.mjs scripts/daily-workflow.test.mjs scripts/yilan-pick.test.mjs scripts/science-games.test.mjs scripts/pingan-footer.test.mjs scripts/recent-events.test.mjs"
+    "test": "node --test scripts/yaml-frontmatter.test.mjs scripts/llm-retry.test.mjs scripts/daily-ready.test.mjs scripts/daily-workflow.test.mjs scripts/yilan-pick.test.mjs scripts/science-games.test.mjs scripts/pingan-footer.test.mjs scripts/recent-events.test.mjs scripts/news-english.test.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13",
     "yaml": "^2.9.1"
   },
-  "description": "日日學：入門／普通英語單字短文與宜蘭每日見聞（公益學習靜態網站）"
+  "description": "日日學：入門／普通英語單字短文、英文時事與宜蘭每日見聞（公益學習靜態網站）"
 }

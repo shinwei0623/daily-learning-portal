@@ -9,6 +9,7 @@ export async function getStaticPaths() {
   return [
     { params: { level: 'junior' } },
     { params: { level: 'senior' } },
+    { params: { level: 'news' } },
   ];
 }
 
@@ -23,12 +24,22 @@ const today = taipeiDateISO();
 const latest = dates.includes(today) ? today : dates[0];
 const base = import.meta.env.BASE_URL;
 const levelInfo = LEVELS[level];
+const isNews = level === 'news';
 ---
-<BaseLayout title={`${levelInfo.label}英語單字`} description={`每日兩篇約百字英文短文，程度為${levelInfo.label}（${levelInfo.words}）。`}>
+<BaseLayout
+  title={`${levelInfo.label}${isNews ? '' : '英語單字'}`}
+  description={isNews
+    ? '每日一篇英文時事短文，附中文導讀、重點單字與資料來源。'
+    : `每日兩篇約百字英文短文，程度為${levelInfo.label}（${levelInfo.words}）。`}
+>
   <div class="wrap hero">
-    <p class="kicker">英語單字</p>
-    <h1>{levelInfo.label}短文檔案</h1>
-    <p class="lede">每天兩篇約 100 字的英文短文，各介紹五個單字。可切換入門或普通程度。</p>
+    <p class="kicker">{isNews ? '英文時事' : '英語單字'}</p>
+    <h1>{isNews ? '英文時事檔案' : `${levelInfo.label}短文檔案`}</h1>
+    <p class="lede">
+      {isNews
+        ? '每天一篇依真實新聞改寫的英文短文，程度約 CEFR B2。可切換入門、普通或英文時事。'
+        : '每天兩篇約 100 字的英文短文，各介紹五個單字。可切換入門、普通或英文時事。'}
+    </p>
     <div style="margin-top:1rem;">
       <LevelToggle current={level} />
     </div>
@@ -41,6 +52,7 @@ const levelInfo = LEVELS[level];
     )}
     <nav class="archive" aria-label="日期檔案">
       <h2>依日期瀏覽</h2>
+      {dates.length === 0 && <p>尚無文章。</p>}
       <ul>
         {dates.map((d) => (
           <li><a href={`${base}english/${level}/${d}/`} aria-current={d === latest ? 'page' : undefined}>{formatZhDate(d)}</a></li>

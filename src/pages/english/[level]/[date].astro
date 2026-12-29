@@ -29,28 +29,71 @@ for (const entry of stories) {
 }
 const base = import.meta.env.BASE_URL;
 const levelInfo = LEVELS[level];
+const isNews = level === 'news';
+const newsSources = isNews ? (rendered[0]?.entry.data.sources ?? []) : [];
+if (isNews && newsSources.length === 0) {
+  throw new Error(`${date} 英文時事缺少資料來源，不能建置上線`);
+}
 ---
-<BaseLayout title={`${formatZhDate(date)}｜${levelInfo.label}英語短文`} description={`${levelInfo.label}程度，${date} 的兩篇英語短文與單字卡。`}>
+<BaseLayout
+  title={`${formatZhDate(date)}｜${isNews ? '英文時事' : `${levelInfo.label}英語短文`}`}
+  description={isNews
+    ? `${date} 的英文時事短文、單字卡與資料來源。`
+    : `${levelInfo.label}程度，${date} 的兩篇英語短文與單字卡。`}
+>
   <div class="wrap hero">
-    <p class="kicker">英語單字 · {levelInfo.label}</p>
+    <p class="kicker">{isNews ? '英文時事' : `英語單字 · ${levelInfo.label}`}</p>
     <h1>{formatZhDate(date)}</h1>
-    <p class="lede">兩篇約 100 字短文，每篇五個單字。點短文裡的粗體字可聽到發音。程度：{levelInfo.words}。</p>
+    <p class="lede">
+      {isNews
+        ? '一篇依真實新聞改寫的英文短文，附中文導讀與重點單字。點短文裡的粗體字可聽到發音。'
+        : `兩篇約 100 字短文，每篇五個單字。點短文裡的粗體字可聽到發音。程度：${levelInfo.words}。`}
+    </p>
     <div style="margin-top:1rem;">
       <LevelToggle current={level} date={date} />
     </div>
+    {isNews && (
+      <p class="btn-row no-print">
+        <button class="btn btn-primary" type="button" id="print-news-btn">列印 A4</button>
+        <a class="btn btn-ghost btn-link" href={`${base}english/news/${date}/print/`}>開啟列印版面</a>
+      </p>
+    )}
   </div>
   <div class="wrap">
     {rendered.map(({ entry, Content }) => (
       <section class="card" style="margin-bottom:1.2rem;">
         <h2>{entry.data.title_zh}</h2>
         <p class="meta">{entry.data.title} · 主題：{entry.data.topic}</p>
+        {entry.data.intro_zh && <p class="news-intro">{entry.data.intro_zh}</p>}
         <div class="story"><Content /></div>
         <div class="vocab-grid">
           {entry.data.words.map((w) => <VocabCard item={w} />)}
         </div>
       </section>
     ))}
-    <p class="no-print"><a href={`${base}english/${level}/`}>回到{levelInfo.label}檔案</a></p>
+    {isNews && (
+      <section class="sources card" style="margin-bottom:1.2rem;">
+        <h2>資料來源</h2>
+        <ul>
+          {newsSources.map((s) => (
+            <li>
+              {s.site}：
+              <a href={s.url} rel="noopener noreferrer">{s.title}</a>
+              （發布日期：{s.published}）
+            </li>
+          ))}
+        </ul>
+        <p class="credit">本文依上述公開新聞改寫，並非原文轉載。</p>
+      </section>
+    )}
+    <p class="no-print"><a href={`${base}english/${level}/`}>回到{isNews ? '英文時事' : levelInfo.label}檔案</a></p>
   </div>
 </BaseLayout>
 <script is:inline src={`${import.meta.env.BASE_URL}scripts/level-pref.js`}></script>
+{isNews && (
+  <script is:inline>
+    document.getElementById('print-news-btn')?.addEventListener('click', function () {
+      window.print();
+    });
+  </script>
+)}

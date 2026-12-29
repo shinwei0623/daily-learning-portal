@@ -14,7 +14,7 @@ export const TRANSIENT_BACKOFF_MS = [0, 15_000, 45_000, 90_000];
 export const CONTENT_ATTEMPTS = 5;
 
 const CONTENT_ERROR =
-  /字數|單字不是|未出現目標字|回傳不是|找不到 JSON|宜蘭正文|超過 300|來源沒有的數字|沒有回傳文字/;
+  /字數|單字不是|未出現目標字|回傳不是|找不到 JSON|宜蘭正文|超過 300|來源沒有的數字|沒有回傳文字|資料來源|過於接近原文|禁用主題|缺少中文導讀|缺少標題|缺少 /;
 
 export class SkipModelError extends Error {
   constructor(message) {
