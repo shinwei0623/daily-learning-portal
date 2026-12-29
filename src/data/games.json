@@ -1,6 +1,6 @@
 {
   "title": "遊戲研究室",
-  "intro": "這裡收錄十一款可以立刻開始的小遊戲。點「開始遊戲」會另開新分頁。",
+  "intro": "這裡收錄十款可以立刻開始的小遊戲。點「開始遊戲」會另開新分頁。",
   "creditByBrand": {
     "ylsh": "BY YLSH T231衛生組",
     "charming": "BY SUPER CHARMING"
@@ -26,13 +26,6 @@
       "genre": "音樂冒險",
       "description": "拾取碎片，裝備三首樂譜。用慢板拖住默靈，趁休止符看清下一個音。",
       "url": "https://shinwei0623.github.io/ylsh-arcade/%E9%9F%B3%E7%AC%A6%E5%AE%88%E8%AD%B7%E8%80%85/"
-    },
-    {
-      "id": "kavalan-nia",
-      "name": "噶瑪蘭尼亞",
-      "genre": "歷史桌遊",
-      "description": "四群人，共用一片蘭陽平原。下次在渡口相遇，你會伸手還是握拳？",
-      "url": "https://shinwei0623.github.io/ylsh-arcade/%E5%99%B6%E7%91%AA%E8%98%AD%E5%B0%BC%E4%BA%9E/"
     },
     {
       "id": "other-end",

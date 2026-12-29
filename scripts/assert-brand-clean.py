@@ -16,12 +16,12 @@ GAMES_DATA = REPO_ROOT / "src" / "data" / "games.json"
 
 
 def allowed_game_hrefs() -> set[str]:
-    """只允許遊戲研究室 11 款遊戲的完整 href，不含其他 shinwei0623／ylsh 網址。"""
+    """只允許遊戲研究室 10 款遊戲的完整 href，不含其他 shinwei0623／ylsh 網址。"""
     doc = json.loads(GAMES_DATA.read_text(encoding="utf-8"))
     urls = {str(item.get("url") or "").strip() for item in doc.get("items", [])}
     urls.discard("")
-    if len(urls) != 11:
-        raise SystemExit(f"遊戲研究室應有 11 個遊戲網址，目前是 {len(urls)} 個")
+    if len(urls) != 10:
+        raise SystemExit(f"遊戲研究室應有 10 個遊戲網址，目前是 {len(urls)} 個")
     return urls
 
 
